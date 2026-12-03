@@ -125,4 +125,268 @@ td input,td select{min-width:90px;margin:2px;padding:8px}
 <div class="notice">
 <strong>IMPORTANT:</strong><br>
 All tournaments are Paid Entry. Payment options will be announced later.
-After copying your
+After copying your registration details, open Instagram DM and send your details to our official account.
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">CONTACT US</h2>
+<div class="card social">
+<h3>REVOLUTION ESPORTS</h3>
+<p>Follow our official social media channels.</p>
+<a class="btn" target="_blank" href="https://www.instagram.com/revolution.esports.6/">INSTAGRAM DM</a>
+<a class="btn whatsapp" target="_blank" href="https://whatsapp.com/channel/0029VbEkZmKJUM2byUfYCK2z">WHATSAPP CHANNEL</a>
+</div>
+</section>
+
+<section id="admin" class="hidden">
+<h2 class="section-title">🔐 ADMIN LOGIN</h2>
+<div id="loginBox" class="panel">
+<p>Login with your Admin Email and Password.</p>
+<form id="loginForm">
+<input id="adminEmail" type="email" placeholder="Admin Email" required>
+<input id="adminPassword" type="password" placeholder="Password" required>
+<button type="submit">LOGIN TO DASHBOARD</button>
+</form>
+<p id="loginMessage" class="status"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="panel">
+<h2>⚡ TEAM DASHBOARD</h2>
+<p id="welcome"></p>
+<button id="logoutBtn" type="button">LOGOUT</button>
+</div>
+
+<div class="stats">
+<div class="stat"><small>Total Players</small><h2 id="totalPlayers">0</h2></div>
+<div class="stat"><small>Entry Collection</small><h2 id="totalCollection">₹0</h2></div>
+<div class="stat"><small>Prize Earned</small><h2 id="totalEarned">₹0</h2></div>
+<div class="stat"><small>Prize Paid</small><h2 id="totalPrizePaid">₹0</h2></div>
+<div class="stat"><small>Payment Pending</small><h2 id="pendingCount">0</h2></div>
+</div>
+
+<div class="panel">
+<h3>➕ ADD PLAYER / REGISTRATION</h3>
+<form id="playerForm">
+<input id="newName" placeholder="Player Name" required>
+<input id="newUID" placeholder="Free Fire UID" required>
+<input id="newPhone" placeholder="WhatsApp Number">
+<select id="newMode" required>
+<option value="">Select Match Mode</option>
+<option>LONE WOLF</option><option>1V1</option><option>2V2</option>
+<option>BR</option><option>CS</option><option>SOLO</option><option>SQUAD</option>
+</select>
+<input id="newTournament" placeholder="Tournament Name" required>
+<input id="newEntryFee" type="number" min="0" placeholder="Entry Fee (₹)" value="0" required>
+<select id="newPayment">
+<option value="Pending">Payment Pending</option>
+<option value="Paid">Payment Paid</option>
+</select>
+<input id="newScore" type="number" min="0" placeholder="Score" value="0">
+<input id="newPrize" type="number" min="0" placeholder="Prize Earned (₹)" value="0">
+<select id="newPrizeStatus">
+<option value="Pending">Prize Pending</option>
+<option value="Paid">Prize Paid</option>
+</select>
+<button type="submit">SAVE PLAYER</button>
+</form>
+<p id="dashboardMessage" class="status"></p>
+</div>
+
+<div class="panel">
+<h3>📊 PLAYER RECORDS, SCORES & WINNERS</h3>
+<p>Change values in a row and press Save to update the record.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Player</th><th>UID</th><th>Mode</th><th>Tournament</th>
+<th>Entry Fee ₹</th><th>Entry Status</th><th>Score</th>
+<th>Prize Earned ₹</th><th>Prize Status</th><th>Action</th>
+</tr></thead>
+<tbody id="playersTable">
+<tr><td colspan="10">Loading records...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 <strong>REVOLUTION ESPORTS</strong></p>
+<p>PLAY FAIR • COMPETE HARD • WIN BIG</p>
+</footer>
+
+<script>
+document.getElementById("registrationForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const name=document.getElementById("playerName").value.trim();
+ const uid=document.getElementById("gameUID").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const mode=document.getElementById("mode").value;
+ const message=`REVOLUTION ESPORTS - PAID TOURNAMENT REGISTRATION
+
+Player Name: ${name}
+Free Fire UID: ${uid}
+WhatsApp Number: ${phone}
+Match Mode: ${mode}
+Tournament: PAID ENTRY
+Payment: To be completed separately`;
+ try{await navigator.clipboard.writeText(message);alert("Registration details copied! Paste them in Instagram DM.");}
+ catch(error){window.prompt("Copy your registration details:",message);}
+ window.open("https://www.instagram.com/revolution.esports.6/","_blank");
+});
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+ getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyAAtJ3liVfniWsUPt2qr78qtkKPSvqbZas",
+ authDomain: "revolution-esports-4cfb0.firebaseapp.com",
+ projectId: "revolution-esports-4cfb0",
+ storageBucket: "revolution-esports-4cfb0.firebasestorage.app",
+ messagingSenderId: "36052745374",
+ appId: "1:36052745374:web:1c2d4f5ec1d2fdc60fcf8f",
+ measurementId: "G-W3WNP8JTH3"
+};
+
+const ADMIN_UID = "895ULNj7qNNGVa9R7ACzvHN6BKA2";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let unsubscribePlayers = null;
+let currentPlayers = [];
+
+window.showAdmin = function(){
+ document.getElementById("admin").classList.remove("hidden");
+ document.getElementById("admin").scrollIntoView({behavior:"smooth"});
+};
+
+function money(value){return "₹"+(Number(value)||0).toLocaleString("en-IN");}
+
+function renderPlayers(){
+ const body=document.getElementById("playersTable");
+ body.innerHTML="";
+ if(!currentPlayers.length){
+  body.innerHTML='<tr><td colspan="10">No player records yet. Add your first player above.</td></tr>';
+ }
+ let collectionTotal=0,earnedTotal=0,paidTotal=0,pending=0;
+ currentPlayers.forEach(p=>{
+  if(p.paymentStatus==="Paid") collectionTotal+=Number(p.entryFee)||0;
+  if(p.prizeStatus==="Paid") paidTotal+=Number(p.prizeEarned)||0;
+  earnedTotal+=Number(p.prizeEarned)||0;
+  if(p.paymentStatus!=="Paid") pending++;
+  const tr=document.createElement("tr");
+  tr.innerHTML=`
+   <td><input data-field="name" value="${safe(p.name)}"></td>
+   <td><input data-field="uid" value="${safe(p.uid)}"></td>
+   <td><input data-field="mode" value="${safe(p.mode)}"></td>
+   <td><input data-field="tournament" value="${safe(p.tournament)}"></td>
+   <td><input data-field="entryFee" type="number" min="0" value="${Number(p.entryFee)||0}"></td>
+   <td><select data-field="paymentStatus"><option ${p.paymentStatus==="Pending"?"selected":""}>Pending</option><option ${p.paymentStatus==="Paid"?"selected":""}>Paid</option></select></td>
+   <td><input data-field="score" type="number" min="0" value="${Number(p.score)||0}"></td>
+   <td><input data-field="prizeEarned" type="number" min="0" value="${Number(p.prizeEarned)||0}"></td>
+   <td><select data-field="prizeStatus"><option ${p.prizeStatus==="Pending"?"selected":""}>Pending</option><option ${p.prizeStatus==="Paid"?"selected":""}>Paid</option></select></td>
+   <td><div class="actions"><button class="small-btn saveRow">Save</button><button class="small-btn deleteRow">Delete</button></div></td>`;
+  tr.querySelector(".saveRow").addEventListener("click",async()=>{
+   const data={};
+   tr.querySelectorAll("[data-field]").forEach(el=>{
+    const key=el.dataset.field;
+    data[key]=["entryFee","score","prizeEarned"].includes(key)?Number(el.value)||0:el.value.trim();
+   });
+   try{await updateDoc(doc(db,"players",p.id),data);document.getElementById("dashboardMessage").textContent="Player record updated.";}
+   catch(err){document.getElementById("dashboardMessage").textContent="Update failed: "+err.message;}
+  });
+  tr.querySelector(".deleteRow").addEventListener("click",async()=>{
+   if(!confirm("Delete this player record?"))return;
+   try{await deleteDoc(doc(db,"players",p.id));}
+   catch(err){alert("Delete failed: "+err.message);}
+  });
+  body.appendChild(tr);
+ });
+ document.getElementById("totalPlayers").textContent=currentPlayers.length;
+ document.getElementById("totalCollection").textContent=money(collectionTotal);
+ document.getElementById("totalEarned").textContent=money(earnedTotal);
+ document.getElementById("totalPrizePaid").textContent=money(paidTotal);
+ document.getElementById("pendingCount").textContent=pending;
+}
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function watchPlayers(){
+ if(unsubscribePlayers)unsubscribePlayers();
+ unsubscribePlayers=onSnapshot(collection(db,"players"),snapshot=>{
+  currentPlayers=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  renderPlayers();
+ },error=>{
+  document.getElementById("dashboardMessage").textContent="Database error: "+error.message;
+ });
+}
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ const message=document.getElementById("loginMessage");
+ message.textContent="Logging in...";
+ try{await signInWithEmailAndPassword(auth,email,password);}
+ catch(err){message.textContent="Login failed: "+err.message;}
+});
+
+onAuthStateChanged(auth,user=>{
+ const loginBox=document.getElementById("loginBox");
+ const dashboard=document.getElementById("dashboard");
+ if(user && user.uid===ADMIN_UID){
+  loginBox.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  document.getElementById("welcome").textContent="Logged in as "+user.email;
+  watchPlayers();
+ }else{
+  if(unsubscribePlayers){unsubscribePlayers();unsubscribePlayers=null;}
+  dashboard.classList.add("hidden");
+  loginBox.classList.remove("hidden");
+  if(user && user.uid!==ADMIN_UID){
+   signOut(auth);
+   document.getElementById("loginMessage").textContent="This account is not authorized as Admin.";
+  }
+ }
+});
+
+document.getElementById("logoutBtn").addEventListener("click",()=>signOut(auth));
+
+document.getElementById("playerForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const message=document.getElementById("dashboardMessage");
+ const data={
+  name:document.getElementById("newName").value.trim(),
+  uid:document.getElementById("newUID").value.trim(),
+  phone:document.getElementById("newPhone").value.trim(),
+  mode:document.getElementById("newMode").value,
+  tournament:document.getElementById("newTournament").value.trim(),
+  entryFee:Number(document.getElementById("newEntryFee").value)||0,
+  paymentStatus:document.getElementById("newPayment").value,
+  score:Number(document.getElementById("newScore").value)||0,
+  prizeEarned:Number(document.getElementById("newPrize").value)||0,
+  prizeStatus:document.getElementById("newPrizeStatus").value,
+  createdAt:serverTimestamp()
+ };
+ try{
+  await addDoc(collection(db,"players"),data);
+  e.target.reset();
+  message.textContent="Player saved successfully!";
+ }catch(err){message.textContent="Save failed: "+err.message;}
+});
+</script>
+</body>
+</html>
+```
