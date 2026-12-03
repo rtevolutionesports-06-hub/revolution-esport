@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>REVOLUTION ESPORTS</title>
 <style>
 *{box-sizing:border-box}
@@ -12,53 +12,40 @@ header{background:linear-gradient(110deg,#2563eb,#7c3aed);color:white;padding:22
 .header-content{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
 .logo{width:125px;height:125px;object-fit:contain;border-radius:18px;background:white;padding:5px}
 header h1{margin:5px;font-size:clamp(27px,5vw,42px)}
-header p{margin:8px 0;font-weight:bold}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;background:#fff;box-shadow:0 3px 12px #0001}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;background:white;box-shadow:0 3px 12px #0001}
 nav button,.btn{border:0;border-radius:10px;padding:11px 16px;background:#2563eb;color:white;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block;margin:4px}
-nav button:hover,.btn:hover{opacity:.85}
+button:disabled{opacity:.5;cursor:not-allowed}
 .page{display:none;max-width:1050px;margin:24px auto;padding:12px}
 .page.active{display:block}
-.card{background:#fff;border:1px solid #dbeafe;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 5px 20px #64748b18}
-h2{color:#4f46e5;margin-top:0}
-h3{color:#2563eb}
+.card{background:white;border:1px solid #dbeafe;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 5px 20px #64748b18}
+h2{color:#4f46e5;margin-top:0}h3{color:#2563eb}
 p{line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .price{font-size:27px;color:#7c3aed;font-weight:bold}
 label{display:block;margin:13px 0 6px;font-weight:bold}
-input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-size:15px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:white;font-size:15px}
 textarea{resize:vertical}
-.green{background:#16a34a}
-.purple{background:#7c3aed}
-.red{background:#dc2626}
+.green{background:#16a34a}.purple{background:#7c3aed}.red{background:#dc2626}
 .small{font-size:13px;color:#64748b}
 .hidden{display:none!important}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:850px}
-th,td{border:1px solid #dbeafe;padding:10px;text-align:center}
+table{width:100%;border-collapse:collapse;min-width:1100px}
+th,td{border:1px solid #dbeafe;padding:9px;text-align:center}
 th{background:#e0e7ff;color:#3730a3}
 footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-top:30px}
-footer p{margin:7px}
 .language{max-width:1050px;margin:12px auto;padding:0 15px;text-align:right}
 .language select{max-width:210px}
-.notice{background:#eff6ff;border-left:4px solid #3b82f6;padding:12px;border-radius:8px}
+.notice,.status{background:#eff6ff;border-left:4px solid #3b82f6;padding:12px;border-radius:8px}
+.status{text-align:center;font-weight:bold}
 .countdown{font-size:clamp(24px,5vw,38px);font-weight:bold;color:#7c3aed;text-align:center;margin:15px 0}
-.status{padding:12px;border-radius:10px;background:#eff6ff;text-align:center;font-weight:bold}
-@media(max-width:600px){
- .logo{width:100px;height:100px}
- nav button{padding:9px 11px;font-size:13px}
- .card{padding:16px}
-}
+@media(max-width:600px){.logo{width:100px;height:100px}nav button{padding:9px 11px;font-size:13px}.card{padding:16px}}
 </style>
 </head>
 <body>
-
 <header>
  <div class="header-content">
   <img class="logo" src="profile.jpeg" alt="Revolution Esports Logo">
-  <div>
-   <h1>REVOLUTION ESPORTS</h1>
-   <p>TRUSTED TOURNAMENT — आपका अपना Tournament</p>
-  </div>
+  <div><h1>REVOLUTION ESPORTS</h1><p>TRUSTED TOURNAMENT — आपका अपना Tournament</p></div>
  </div>
 </header>
 
@@ -85,11 +72,11 @@ footer p{margin:7px}
  <button onclick="showPage('updates')">Live Updates</button>
  <button onclick="showPage('registration')">Registration</button>
  <button onclick="showPage('contact')">Contact</button>
+ <button onclick="showPage('player')">Player Login</button>
  <button onclick="showPage('admin')">Admin Login</button>
 </nav>
 
 <main>
-
 <section class="page active" id="home">
  <div class="card" style="text-align:center">
   <h2>WELCOME TO REVOLUTION ESPORTS</h2>
@@ -99,14 +86,12 @@ footer p{margin:7px}
   <button class="btn" onclick="showPage('tournaments')">View Tournaments</button>
   <button class="btn purple" onclick="showPage('registration')">Register Now</button>
  </div>
-
  <div class="card">
   <h2>⏰ UPCOMING TOURNAMENT</h2>
-  <div id="publicSchedule" class="status">Tournament Schedule लोड हो रहा है...</div>
+  <div id="publicSchedule" class="status">Schedule लोड हो रहा है...</div>
   <div id="countdown" class="countdown">Loading...</div>
-  <p class="small" style="text-align:center">Time: Indian Standard Time (IST)</p>
+  <p class="small" style="text-align:center">Indian Standard Time (IST)</p>
  </div>
-
  <div class="grid">
   <div class="card"><h3>🏆 Fair Competition</h3><p>सभी खिलाड़ियों के लिए निष्पक्ष मुकाबला।</p></div>
   <div class="card"><h3>🎮 Multiple Modes</h3><p>Lone Wolf, 1v1, BR Duo और Squad।</p></div>
@@ -125,7 +110,6 @@ footer p{margin:7px}
   </div>
   <p class="notice">Prize Pool खिलाड़ियों की भागीदारी और जमा Entry Fees के अनुसार Tournament के बाद घोषित किया जाएगा।</p>
  </div>
-
  <div class="card">
   <h2>📜 TOURNAMENT RULES</h2>
   <ul>
@@ -138,8 +122,6 @@ footer p{margin:7px}
    <li>यदि निष्पक्ष मुकाबला संभव नहीं रहा तो Rematch कराया जा सकता है। Rematch संभव न होने पर प्रभावित खिलाड़ियों की Entry Fee वापस की जाएगी।</li>
    <li>नियम तोड़ने पर जाँच के बाद Disqualification हो सकता है।</li>
   </ul>
- </div>
- <div class="card">
   <h2>📊 SCORING SYSTEM</h2>
   <p><b>BR Mode:</b> 1 Kill = 1 Point</p>
   <p><b>CS Mode:</b> 1 Booyah = 1 Win</p>
@@ -150,21 +132,13 @@ footer p{margin:7px}
  <div class="card">
   <h2>🏆 PUBLIC LEADERBOARD</h2>
   <button class="btn" onclick="loadPublicLeaderboard()">Refresh Leaderboard</button>
-  <p id="publicBoardMessage" class="small">Leaderboard देखने के लिए Refresh करें।</p>
+  <p id="publicBoardMessage" class="small"></p>
  </div>
- <div class="card">
-  <h2>🏆 BR LEADERBOARD — KILLS</h2>
-  <div class="table-wrap"><table>
-   <thead><tr><th>Rank</th><th>Player / Team</th><th>Kills</th></tr></thead>
-   <tbody id="publicBrBoard"><tr><td colspan="3">Loading...</td></tr></tbody>
-  </table></div>
+ <div class="card"><h2>🏆 BR LEADERBOARD — KILLS</h2>
+  <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Player / Team</th><th>Kills</th></tr></thead><tbody id="publicBrBoard"></tbody></table></div>
  </div>
- <div class="card">
-  <h2>🏆 CS LEADERBOARD — BOOYAH</h2>
-  <div class="table-wrap"><table>
-   <thead><tr><th>Rank</th><th>Player / Team</th><th>Booyah</th></tr></thead>
-   <tbody id="publicCsBoard"><tr><td colspan="3">Loading...</td></tr></tbody>
-  </table></div>
+ <div class="card"><h2>🏆 CS LEADERBOARD — BOOYAH</h2>
+  <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Player / Team</th><th>Booyah</th></tr></thead><tbody id="publicCsBoard"></tbody></table></div>
  </div>
 </section>
 
@@ -179,22 +153,16 @@ footer p{margin:7px}
 <section class="page" id="registration">
  <div class="card">
   <h2>📝 TOURNAMENT REGISTRATION</h2>
-  <p>अपनी सही Free Fire जानकारी भरें।</p>
-  <div id="registrationStatus" class="status">Schedule जाँच हो रही है...</div>
-
-  <form id="registrationForm">
-   <label>Player / Team Name</label>
-   <input id="regName" required maxlength="50" placeholder="अपना नाम या Team Name">
-
-   <label>Free Fire In-Game Name (IGN)</label>
-   <input id="regIGN" required maxlength="50" placeholder="गेम में दिखाई देने वाला नाम">
-
-   <label>Free Fire UID</label>
-   <input id="regUid" required inputmode="numeric" maxlength="20" pattern="[0-9]{5,20}" placeholder="अपना Free Fire UID">
-
-   <label>Match Type</label>
-   <select id="regMatch"><option value="BR">BR</option><option value="CS">CS</option></select>
-
+  <p>पहले अपने Google Account से Login करें। उसी Gmail से आपकी Registration जुड़ेगी।</p>
+  <div id="registrationGoogleStatus" class="status">Google Login आवश्यक है।</div>
+  <button class="btn" onclick="playerGoogleLogin()">Continue with Google</button>
+  <button class="btn red hidden" id="regLogout" onclick="playerLogout()">Logout</button>
+  <form id="registrationForm" class="hidden">
+   <label>Verified Gmail</label><input id="regEmail" readonly>
+   <label>Player / Team Name</label><input id="regName" required maxlength="50">
+   <label>Free Fire In-Game Name (IGN)</label><input id="regIGN" required maxlength="50">
+   <label>Free Fire UID</label><input id="regUid" required inputmode="numeric" maxlength="20" pattern="[0-9]{5,20}">
+   <label>Match Type</label><select id="regMatch"><option value="BR">BR</option><option value="CS">CS</option></select>
    <label>Match Mode</label>
    <select id="regMode">
     <option value="Lone Wolf">Lone Wolf — ₹10</option>
@@ -202,14 +170,12 @@ footer p{margin:7px}
     <option value="BR Duo">BR Duo — ₹20 / Team</option>
     <option value="Squad">Squad — ₹40 / Team</option>
    </select>
-
-   <label>Team Members / Partner Names and UID (अगर लागू हो)</label>
-   <textarea id="regMembers" rows="3" maxlength="500" placeholder="अपने Teammates के Game Name और UID"></textarea>
-
+   <label>Team Members / Partner Names and UID</label>
+   <textarea id="regMembers" rows="3" maxlength="500"></textarea>
    <button class="btn" id="registerButton" type="submit">Submit Registration</button>
   </form>
-  <p class="small">आपका Registration वेबसाइट में सेव होगा। Payment Admin द्वारा जाँचा जाएगा। Registration के बाद अपना Payment Admin से Confirm कराएँ।</p>
   <p id="registrationMessage"></p>
+  <p class="small">Payment Admin द्वारा जाँचा जाएगा। Payment Confirm होने के बाद Player Login में Room Details मिलेंगी।</p>
  </div>
 </section>
 
@@ -222,13 +188,24 @@ footer p{margin:7px}
  </div>
 </section>
 
+<section class="page" id="player">
+ <div class="card">
+  <h2>🎮 PLAYER LOGIN</h2>
+  <p>Registration में इस्तेमाल किए गए उसी Google Account से Login करें।</p>
+  <div id="playerLoginStatus" class="status">Login नहीं किया गया है।</div>
+  <button class="btn" onclick="playerGoogleLogin()">Login with Google</button>
+  <button class="btn red hidden" id="playerLogoutButton" onclick="playerLogout()">Logout</button>
+  <div id="myRegistrations"></div>
+ </div>
+</section>
+
 <section class="page" id="admin">
  <div class="card" id="loginBox">
   <h2>🔐 ADMIN LOGIN</h2>
   <p>यह Login केवल Authorized Admin के लिए है।</p>
   <form id="loginForm">
-   <label>Email</label><input type="email" id="adminEmail" required placeholder="Admin Email">
-   <label>Password</label><input type="password" id="adminPassword" required placeholder="Password">
+   <label>Email</label><input type="email" id="adminEmail" required>
+   <label>Password</label><input type="password" id="adminPassword" required>
    <button class="btn" type="submit">Login</button>
   </form>
   <p id="loginMessage"></p>
@@ -237,67 +214,35 @@ footer p{margin:7px}
  <div class="hidden" id="dashboard">
   <div class="card">
    <h2>👑 ADMIN DASHBOARD</h2>
-   <p>Welcome, Admin!</p>
    <button class="btn red" onclick="logoutAdmin()">Logout</button>
   </div>
-
   <div class="card">
    <h2>📅 TOURNAMENT SCHEDULE SETTINGS</h2>
-   <p class="small">यह समय भारत के समय (IST) के अनुसार सेट करें।</p>
    <form id="scheduleForm">
-    <label>Tournament Date</label>
-    <input type="date" id="scheduleDate" required>
-    <label>Tournament Start Time</label>
-    <input type="time" id="scheduleTime" required>
-    <label>Registration Closing Date</label>
-    <input type="date" id="closeDate" required>
-    <label>Registration Closing Time</label>
-    <input type="time" id="closeTime" required>
-    <button class="btn purple" type="submit">Save Tournament Schedule</button>
+    <label>Tournament Date</label><input type="date" id="scheduleDate" required>
+    <label>Tournament Start Time</label><input type="time" id="scheduleTime" required>
+    <label>Registration Closing Date</label><input type="date" id="closeDate" required>
+    <label>Registration Closing Time</label><input type="time" id="closeTime" required>
+    <button class="btn purple">Save Tournament Schedule</button>
    </form>
    <p id="scheduleMessage"></p>
   </div>
-
   <div class="grid">
    <div class="card"><h3>Total Registrations</h3><div class="price" id="totalRecords">0</div></div>
    <div class="card"><h3>Paid Entry Collection</h3><div class="price" id="totalCollection">₹0</div></div>
    <div class="card"><h3>Total Prize Paid</h3><div class="price" id="totalPrize">₹0</div></div>
   </div>
-
   <div class="card">
-   <h2>➕ Add Player / Team Manually</h2>
-   <form id="playerForm">
-    <label>Player / Team Name</label><input id="playerName" required>
-    <label>Free Fire In-Game Name (IGN)</label><input id="playerIGN" required>
-    <label>Free Fire UID</label><input id="playerUid" required>
-    <label>Match Type</label><select id="playerMatch"><option>BR</option><option>CS</option></select>
-    <label>Match Mode</label>
-    <select id="playerMode">
-     <option value="Lone Wolf">Lone Wolf</option><option value="1v1">1v1</option>
-     <option value="BR Duo">BR Duo</option><option value="Squad">Squad</option>
-    </select>
-    <label>Team Members</label><textarea id="playerMembers" rows="2"></textarea>
-    <label>Entry Fee (₹)</label><input type="number" id="playerFee" min="0" value="10" required>
-    <label>Payment Status</label>
-    <select id="playerPayment"><option value="Pending">Pending</option><option value="Paid">Paid</option></select>
-    <button class="btn" type="submit">Save Player</button>
-   </form>
-   <p id="saveMessage"></p>
-  </div>
-
-  <div class="card">
-   <h2>📋 Registrations, Players & Scores</h2>
-   <p class="small">BR में Kills और CS में Booyah/Win अपडेट करें। Payment देखकर Status बदलें।</p>
-   <div class="table-wrap">
-    <table>
-     <thead><tr>
-      <th>Name / Team</th><th>Game Name</th><th>UID</th><th>Mode</th><th>Type</th>
-      <th>Kills</th><th>Booyah</th><th>Entry</th><th>Payment</th>
-      <th>Prize Earned</th><th>Prize Status</th><th>Action</th>
-     </tr></thead>
-     <tbody id="playersTable"><tr><td colspan="12">Loading...</td></tr></tbody>
-    </table>
-   </div>
+   <h2>📋 Registrations, Payments & Room Details</h2>
+   <p class="small">Payment Paid करने के बाद उस खिलाड़ी के लिए Room ID और Password सेट करें। Save दबाएँ।</p>
+   <div class="table-wrap"><table>
+    <thead><tr>
+     <th>Name / Team</th><th>Gmail</th><th>Game Name</th><th>UID</th><th>Mode</th><th>Type</th>
+     <th>Kills</th><th>Booyah</th><th>Entry</th><th>Payment</th>
+     <th>Prize Earned</th><th>Prize Status</th><th>Room ID</th><th>Room Password</th><th>Action</th>
+    </tr></thead>
+    <tbody id="playersTable"><tr><td colspan="15">Loading...</td></tr></tbody>
+   </table></div>
   </div>
  </div>
 </section>
@@ -311,9 +256,7 @@ footer p{margin:7px}
 
 <div id="google_translate_element" style="display:none"></div>
 <script>
-function googleTranslateElementInit(){
- new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'google_translate_element');
-}
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'google_translate_element');}
 function changeLanguage(lang){
  if(!lang)return;
  const combo=document.querySelector('.goog-te-combo');
@@ -325,8 +268,8 @@ function changeLanguage(lang){
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,collection,addDoc,getDocs,doc,updateDoc,setDoc,getDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,doc,updateDoc,setDoc,getDoc,deleteDoc,serverTimestamp,query,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyAAtJ3liVfniWsUPt2qr78qtkKPSvqbZas",
@@ -337,14 +280,14 @@ const firebaseConfig={
  appId:"1:36052745374:web:1c2d4f5ec1d2fdc60fcf8f",
  measurementId:"G-W3WNP8JTH3"
 };
-
 const ADMIN_UID="895ULNj7qNNGVa9R7ACzvHN6BKA2";
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
+const googleProvider=new GoogleAuthProvider();
+googleProvider.setCustomParameters({prompt:"select_account"});
 let players=[];
 let schedule=null;
-let countdownTimer=null;
 
 window.showPage=function(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -352,83 +295,62 @@ window.showPage=function(id){
  window.scrollTo({top:0,behavior:"smooth"});
  if(id==="leaderboard")loadPublicLeaderboard();
  if(id==="registration")refreshRegistrationStatus();
+ if(id==="player")loadMyRegistrations();
 };
+window.selectMode=function(mode){document.getElementById("regMode").value=mode;showPage("registration");};
 
-window.selectMode=function(mode){
- document.getElementById("regMode").value=mode;
- showPage("registration");
-};
-
-function feeForMode(mode){
- if(mode==="BR Duo")return 20;
- if(mode==="Squad")return 40;
- return 10;
-}
-
-function dateTimeIST(date,time){
- if(!date||!time)return null;
- return new Date(date+"T"+time+":00+05:30");
-}
-
+function feeForMode(mode){return mode==="BR Duo"?20:mode==="Squad"?40:10;}
+function dateTimeIST(date,time){return date&&time?new Date(date+"T"+time+":00+05:30"):null;}
 function displayDate(date,time){
  if(!date||!time)return "Not set";
- const d=dateTimeIST(date,time);
- return d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"});
+ return dateTimeIST(date,time).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"});
 }
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function isAdmin(){return auth.currentUser&&auth.currentUser.uid===ADMIN_UID;}
 
-function getStart(){
- if(!schedule)return null;
- return dateTimeIST(schedule.date,schedule.time);
-}
-function getClose(){
- if(!schedule)return null;
- return dateTimeIST(schedule.closeDate,schedule.closeTime);
-}
+window.playerGoogleLogin=async function(){
+ try{await signInWithPopup(auth,googleProvider);}
+ catch(e){alert("Google Login Error: "+e.message);}
+};
+window.playerLogout=async function(){await signOut(auth);};
+window.logoutAdmin=async function(){await signOut(auth);};
 
 function updateScheduleView(){
  const box=document.getElementById("publicSchedule");
  const countdown=document.getElementById("countdown");
  if(!schedule||!schedule.date||!schedule.time){
-  box.textContent="Tournament की तारीख और समय अभी घोषित नहीं हुआ है।";
-  countdown.textContent="Schedule Awaited";
-  return;
+  box.textContent="Tournament की तारीख और समय अभी घोषित नहीं हुआ है.";
+  countdown.textContent="Schedule Awaited";return;
  }
- const start=getStart();
- const close=getClose();
- box.innerHTML="<b>Match Start:</b> "+displayDate(schedule.date,schedule.time)+
-  "<br><b>Registration Closes:</b> "+displayDate(schedule.closeDate,schedule.closeTime);
- const now=new Date();
- if(start<=now)countdown.textContent="Tournament Start Time हो चुका है!";
+ box.innerHTML="<b>Match Start:</b> "+safe(displayDate(schedule.date,schedule.time))+
+  "<br><b>Registration Closes:</b> "+safe(displayDate(schedule.closeDate,schedule.closeTime));
+ const start=dateTimeIST(schedule.date,schedule.time);
+ const diff=start-new Date();
+ if(diff<=0)countdown.textContent="Tournament Start Time हो चुका है!";
  else{
-  const diff=start-now;
-  const days=Math.floor(diff/86400000);
-  const hours=Math.floor((diff%86400000)/3600000);
-  const mins=Math.floor((diff%3600000)/60000);
-  const secs=Math.floor((diff%60000)/1000);
-  countdown.textContent=days+"d "+hours+"h "+mins+"m "+secs+"s";
+  const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000);
+  const m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+  countdown.textContent=d+"d "+h+"h "+m+"m "+s+"s";
  }
  refreshRegistrationStatus();
 }
-
 function refreshRegistrationStatus(){
- const status=document.getElementById("registrationStatus");
+ const status=document.getElementById("registrationGoogleStatus");
  const button=document.getElementById("registerButton");
- if(!status||!button)return;
+ if(!button)return;
  if(!schedule||!schedule.closeDate||!schedule.closeTime){
-  status.textContent="Registration schedule अभी घोषित नहीं हुआ है।";
-  button.disabled=true;
-  return;
+  status.textContent="Registration Schedule घोषित नहीं हुआ है.";
+  button.disabled=true;return;
  }
- const close=getClose();
- if(new Date()>=close){
-  status.textContent="Registration बंद हो चुका है।";
-  button.disabled=true;
+ if(new Date()>=dateTimeIST(schedule.closeDate,schedule.closeTime)){
+  status.textContent="Registration बंद हो चुका है.";button.disabled=true;
  }else{
-  status.textContent="Registration Open — आखिरी समय: "+displayDate(schedule.closeDate,schedule.closeTime);
+  status.textContent="Registration Open — Closing: "+displayDate(schedule.closeDate,schedule.closeTime);
   button.disabled=false;
  }
 }
-
 async function loadSchedule(){
  try{
   const snap=await getDoc(doc(db,"settings","tournament"));
@@ -440,233 +362,174 @@ async function loadSchedule(){
    document.getElementById("closeTime").value=schedule.closeTime||"";
   }
   updateScheduleView();
- }catch(error){
-  document.getElementById("publicSchedule").textContent="Schedule लोड नहीं हुआ: "+error.message;
- }
+ }catch(e){document.getElementById("publicSchedule").textContent="Schedule Error: "+e.message;}
 }
-
 document.getElementById("scheduleForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
- const date=document.getElementById("scheduleDate").value;
- const time=document.getElementById("scheduleTime").value;
- const closeDate=document.getElementById("closeDate").value;
- const closeTime=document.getElementById("closeTime").value;
- const start=dateTimeIST(date,time);
- const close=dateTimeIST(closeDate,closeTime);
- const msg=document.getElementById("scheduleMessage");
- if(!start||!close||close>=start){
-  msg.textContent="Registration बंद होने का समय Tournament Start से पहले रखें।";
-  return;
- }
+ e.preventDefault();if(!isAdmin())return;
+ const date=scheduleDate.value,time=scheduleTime.value,closeDate=closeDateInput(),closeTime=closeTimeInput();
+ const start=dateTimeIST(date,time),close=dateTimeIST(closeDate,closeTime);
+ if(!start||!close||close>=start){scheduleMessage.textContent="Registration Closing Time, Tournament Start से पहले रखें.";return;}
  try{
-  await setDoc(doc(db,"settings","tournament"),{
-   date,time,closeDate,closeTime,updatedAt:serverTimestamp()
-  });
-  schedule={date,time,closeDate,closeTime};
-  updateScheduleView();
-  msg.textContent="Tournament Schedule सफलतापूर्वक सेव हो गया!";
- }catch(error){msg.textContent="Error: "+error.message;}
+  await setDoc(doc(db,"settings","tournament"),{date,time,closeDate,closeTime,updatedAt:serverTimestamp()});
+  schedule={date,time,closeDate,closeTime};updateScheduleView();scheduleMessage.textContent="Schedule Saved!";
+ }catch(err){scheduleMessage.textContent="Error: "+err.message;}
 });
+function closeDateInput(){return document.getElementById("closeDate").value;}
+function closeTimeInput(){return document.getElementById("closeTime").value;}
 
 document.getElementById("registrationForm").addEventListener("submit",async e=>{
  e.preventDefault();
- refreshRegistrationStatus();
- if(!schedule||!getClose()||new Date()>=getClose()){
-  alert("Registration बंद है या Schedule सेट नहीं हुआ है।");
-  return;
+ if(!auth.currentUser||isAdmin()){alert("पहले Player Google Login करें.");return;}
+ if(!schedule||!schedule.closeDate||new Date()>=dateTimeIST(schedule.closeDate,schedule.closeTime)){
+  alert("Registration बंद है या Schedule सेट नहीं है.");return;
  }
+ const email=auth.currentUser.email;
+ if(!email){alert("Google Account का Email उपलब्ध नहीं है.");return;}
  const name=document.getElementById("regName").value.trim();
  const ign=document.getElementById("regIGN").value.trim();
  const uid=document.getElementById("regUid").value.trim();
  const type=document.getElementById("regMatch").value;
  const mode=document.getElementById("regMode").value;
  const members=document.getElementById("regMembers").value.trim();
- const fee=feeForMode(mode);
- const msg=document.getElementById("registrationMessage");
  const button=document.getElementById("registerButton");
  button.disabled=true;
- msg.textContent="Registration सेव हो रहा है...";
-
- const player={
-  name,ign,uid,type,mode,members,
-  kills:0,booyah:0,entryFee:fee,
-  paymentStatus:"Pending",
-  prizeEarned:0,prizeStatus:"Pending",
-  createdAt:serverTimestamp()
- };
-
  try{
-  await addDoc(collection(db,"players"),player);
-  msg.textContent="Registration सफलतापूर्वक सेव हो गया! अब Admin से Payment Confirm कराएँ।";
-  e.target.reset();
- }catch(error){
-  msg.textContent="Registration सेव नहीं हुआ: "+error.message;
- }finally{
-  refreshRegistrationStatus();
- }
+  const existing=await getDocs(query(collection(db,"players"),where("authUid","==",auth.currentUser.uid)));
+  if(!existing.empty){document.getElementById("registrationMessage").textContent="इस Gmail से पहले ही Registration हो चुका है.";return;}
+  await addDoc(collection(db,"players"),{
+   authUid:auth.currentUser.uid,email,name,ign,uid,type,mode,members,
+   kills:0,booyah:0,entryFee:feeForMode(mode),paymentStatus:"Pending",
+   prizeEarned:0,prizeStatus:"Pending",createdAt:serverTimestamp()
+  });
+  document.getElementById("registrationMessage").textContent="Registration सफल! Payment Admin द्वारा Confirm होगा.";
+  e.target.reset();document.getElementById("regEmail").value=email;
+ }catch(err){document.getElementById("registrationMessage").textContent="Registration Error: "+err.message;}
+ finally{refreshRegistrationStatus();loadMyRegistrations();}
 });
 
 document.getElementById("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
- const email=document.getElementById("adminEmail").value.trim();
- const password=document.getElementById("adminPassword").value;
- const msg=document.getElementById("loginMessage");
- msg.textContent="Logging in...";
  try{
-  const result=await signInWithEmailAndPassword(auth,email,password);
-  if(result.user.uid!==ADMIN_UID){
-   await signOut(auth);
-   msg.textContent="You do not have Admin Access.";
-   return;
-  }
-  msg.textContent="Login successful!";
- }catch(error){msg.textContent="Login failed: "+error.message;}
+  const result=await signInWithEmailAndPassword(auth,document.getElementById("adminEmail").value.trim(),document.getElementById("adminPassword").value);
+  if(result.user.uid!==ADMIN_UID){await signOut(auth);loginMessage.textContent="Admin Access नहीं है.";}
+  else loginMessage.textContent="Login Successful!";
+ }catch(err){loginMessage.textContent="Login failed: "+err.message;}
 });
 
 onAuthStateChanged(auth,user=>{
- if(user&&user.uid===ADMIN_UID){
-  document.getElementById("loginBox").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-  loadSchedule();
-  loadPlayers();
- }else{
-  document.getElementById("loginBox").classList.remove("hidden");
-  document.getElementById("dashboard").classList.add("hidden");
- }
+ const admin=!!user&&user.uid===ADMIN_UID;
+ document.getElementById("loginBox").classList.toggle("hidden",admin);
+ document.getElementById("dashboard").classList.toggle("hidden",!admin);
+ document.getElementById("registrationForm").classList.toggle("hidden",!user||admin);
+ document.getElementById("regLogout").classList.toggle("hidden",!user||admin);
+ document.getElementById("registrationGoogleStatus").textContent=user&&!admin?"Logged in: "+user.email:"Google Login आवश्यक है.";
+ document.getElementById("regEmail").value=user&&!admin?user.email||"":"";
+ document.getElementById("playerLoginStatus").textContent=user&&!admin?"Logged in: "+user.email:admin?"Admin Account से Login है.":"Login नहीं किया गया है.";
+ document.getElementById("playerLogoutButton").classList.toggle("hidden",!user||admin);
+ if(admin){loadSchedule();loadPlayers();}
+ else{document.getElementById("playersTable").innerHTML="<tr><td colspan='15'>Admin Login करें.</td></tr>";loadMyRegistrations();}
 });
 
-window.logoutAdmin=async function(){await signOut(auth);};
-
-document.getElementById("playerForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
- const mode=document.getElementById("playerMode").value;
- const player={
-  name:document.getElementById("playerName").value.trim(),
-  ign:document.getElementById("playerIGN").value.trim(),
-  uid:document.getElementById("playerUid").value.trim(),
-  type:document.getElementById("playerMatch").value,
-  mode,
-  members:document.getElementById("playerMembers").value.trim(),
-  kills:0,booyah:0,
-  entryFee:Number(document.getElementById("playerFee").value),
-  paymentStatus:document.getElementById("playerPayment").value,
-  prizeEarned:0,prizeStatus:"Pending",
-  createdAt:serverTimestamp()
- };
+window.loadMyRegistrations=async function(){
+ const box=document.getElementById("myRegistrations");
+ if(!auth.currentUser||isAdmin()){box.innerHTML="";return;}
+ box.innerHTML="<p>आपकी Registration लोड हो रही है...</p>";
  try{
-  await addDoc(collection(db,"players"),player);
-  document.getElementById("saveMessage").textContent="Player saved successfully!";
-  e.target.reset();
-  loadPlayers();
- }catch(error){document.getElementById("saveMessage").textContent="Error: "+error.message;}
-});
-
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
+  const snap=await getDocs(query(collection(db,"players"),where("authUid","==",auth.currentUser.uid)));
+  if(snap.empty){box.innerHTML="<p>इस Gmail से कोई Registration नहीं मिला।</p>";return;}
+  box.innerHTML="<h3>आपकी Registrations</h3>"+(await Promise.all(snap.docs.map(async d=>{
+   const p=d.data();
+   let roomText="<p class='notice'>Payment Pending है। Payment Confirm होने के बाद Room Details दिखाई देंगी।</p>";
+   if(p.paymentStatus==="Paid"){
+    const room=await getDoc(doc(db,"players",d.id,"private","room"));
+    roomText=room.exists()
+     ?"<div class='status'><h3>🎮 Tournament Room Details</h3><p>Room ID: <b>"+safe(room.data().roomId)+"</b></p><p>Room Password: <b>"+safe(room.data().roomPassword)+"</b></p></div>"
+     :"<p class='notice'>Payment Paid है। Admin ने अभी Room Details नहीं डाली हैं।</p>";
+   }
+   return "<div class='card'><h3>"+safe(p.name)+"</h3><p>Gmail: "+safe(p.email)+"</p><p>UID: "+safe(p.uid)+"</p><p>Mode: "+safe(p.mode)+" | Type: "+safe(p.type)+"</p><p>Payment: <b>"+safe(p.paymentStatus)+"</b></p>"+roomText+"</div>";
+  }))).join("");
+ }catch(err){box.innerHTML="Error: "+safe(err.message);}
+};
 
 window.loadPublicLeaderboard=async function(){
  const message=document.getElementById("publicBoardMessage");
- const brBody=document.getElementById("publicBrBoard");
- const csBody=document.getElementById("publicCsBoard");
- message.textContent="Leaderboard लोड हो रही है...";
  try{
-  const snapshot=await getDocs(collection(db,"leaderboard"));
-  const publicPlayers=snapshot.docs.map(d=>d.data());
-  const renderBoard=(type,scoreKey,body)=>{
-   const rows=publicPlayers.filter(p=>p.type===type)
-    .sort((a,b)=>(Number(b[scoreKey])||0)-(Number(a[scoreKey])||0)
-    ||String(a.name||"").localeCompare(String(b.name||"")));
-   if(!rows.length){body.innerHTML="<tr><td colspan='3'>अभी कोई "+type+" Score उपलब्ध नहीं है।</td></tr>";return;}
-   let lastScore=null,lastRank=0;
-   body.innerHTML=rows.map((p,index)=>{
-    const score=Number(p[scoreKey])||0;
-    const rank=score===lastScore?lastRank:index+1;
-    lastScore=score;lastRank=rank;
-    return "<tr><td>"+rank+"</td><td>"+safe(p.name)+"</td><td>"+score+"</td></tr>";
-   }).join("");
-  };
-  renderBoard("BR","kills",brBody);
-  renderBoard("CS","booyah",csBody);
+  const snap=await getDocs(collection(db,"leaderboard"));
+  const rows=snap.docs.map(d=>d.data());
+  function render(type,key,target){
+   const list=rows.filter(p=>p.type===type).sort((a,b)=>(Number(b[key])||0)-(Number(a[key])||0));
+   document.getElementById(target).innerHTML=list.length?list.map((p,i)=>"<tr><td>"+(i+1)+"</td><td>"+safe(p.name)+"</td><td>"+(Number(p[key])||0)+"</td></tr>").join(""):"<tr><td colspan='3'>अभी कोई Score उपलब्ध नहीं है।</td></tr>";
+  }
+  render("BR","kills","publicBrBoard");render("CS","booyah","publicCsBoard");
   message.textContent="Leaderboard Updated!";
- }catch(error){
-  message.textContent="Leaderboard load नहीं हुई: "+error.message;
-  brBody.innerHTML="<tr><td colspan='3'>Unable to load leaderboard.</td></tr>";
-  csBody.innerHTML="<tr><td colspan='3'>Unable to load leaderboard.</td></tr>";
- }
+ }catch(e){message.textContent="Leaderboard Error: "+e.message;}
 };
 
 window.updatePlayer=async function(id){
- if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
+ if(!isAdmin())return;
  const kills=Math.max(0,Number(document.getElementById("kills-"+id).value)||0);
  const booyah=Math.max(0,Number(document.getElementById("booyah-"+id).value)||0);
  const paymentStatus=document.getElementById("payment-"+id).value;
  const prizeEarned=Math.max(0,Number(document.getElementById("prize-"+id).value)||0);
  const prizeStatus=document.getElementById("prizestatus-"+id).value;
+ const roomId=document.getElementById("roomid-"+id).value.trim();
+ const roomPassword=document.getElementById("roompass-"+id).value.trim();
  try{
   await updateDoc(doc(db,"players",id),{kills,booyah,paymentStatus,prizeEarned,prizeStatus});
-  alert("Record updated!");
-  loadPlayers();
- }catch(error){alert("Update failed: "+error.message);}
+  const roomRef=doc(db,"players",id,"private","room");
+  if(roomId&&roomPassword){
+   await setDoc(roomRef,{roomId,roomPassword,updatedAt:serverTimestamp()});
+  }else{
+   await deleteDoc(roomRef).catch(()=>{});
+  }
+  await setDoc(doc(db,"leaderboard",id),{name:players.find(p=>p.id===id)?.name||"",type:players.find(p=>p.id===id)?.type||"",kills,booyah});
+  alert("Player Record Updated!");loadPlayers();
+ }catch(e){alert("Update Error: "+e.message);}
+};
+
+window.deletePlayer=async function(id){
+ if(!isAdmin())return;
+ if(!confirm("क्या आप इस Registration को हमेशा के लिए Delete करना चाहते हैं?"))return;
+ try{
+  await deleteDoc(doc(db,"players",id,"private","room")).catch(()=>{});
+  await deleteDoc(doc(db,"players",id));
+  await deleteDoc(doc(db,"leaderboard",id));
+  alert("Registration और Leaderboard Record Delete हो गया.");loadPlayers();
+ }catch(e){alert("Delete Error: "+e.message);}
 };
 
 async function loadPlayers(){
- if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
+ if(!isAdmin())return;
  const tbody=document.getElementById("playersTable");
- tbody.innerHTML="<tr><td colspan='12'>Loading...</td></tr>";
+ tbody.innerHTML="<tr><td colspan='15'>Loading...</td></tr>";
  try{
-  const snapshot=await getDocs(collection(db,"players"));
-  players=snapshot.docs.map(d=>({id:d.id,...d.data()}));
-
-  await Promise.all(players.map(p=>setDoc(doc(db,"leaderboard",p.id),{
-   name:String(p.name||""),type:String(p.type||""),mode:String(p.mode||""),
-   kills:Number(p.kills)||0,booyah:Number(p.booyah)||0
-  })));
-
-  const collectionTotal=players.filter(p=>p.paymentStatus==="Paid")
-   .reduce((sum,p)=>sum+(Number(p.entryFee)||0),0);
-  const prizeTotal=players.filter(p=>p.prizeStatus==="Paid")
-   .reduce((sum,p)=>sum+(Number(p.prizeEarned)||0),0);
-
+  const snap=await getDocs(collection(db,"players"));
+  players=snap.docs.map(d=>({id:d.id,...d.data()}));
+  const total=players.filter(p=>p.paymentStatus==="Paid").reduce((s,p)=>s+(Number(p.entryFee)||0),0);
+  const prize=players.filter(p=>p.prizeStatus==="Paid").reduce((s,p)=>s+(Number(p.prizeEarned)||0),0);
   document.getElementById("totalRecords").textContent=players.length;
-  document.getElementById("totalCollection").textContent="₹"+collectionTotal;
-  document.getElementById("totalPrize").textContent="₹"+prizeTotal;
-
-  if(!players.length){tbody.innerHTML="<tr><td colspan='12'>No registrations yet.</td></tr>";return;}
-
+  document.getElementById("totalCollection").textContent="₹"+total;
+  document.getElementById("totalPrize").textContent="₹"+prize;
+  if(!players.length){tbody.innerHTML="<tr><td colspan='15'>No registrations yet.</td></tr>";return;}
   tbody.innerHTML=players.map(p=>`
    <tr>
     <td>${safe(p.name)}<br><small>${safe(p.members||"")}</small></td>
-    <td>${safe(p.ign||"")}</td>
-    <td>${safe(p.uid)}</td>
-    <td>${safe(p.mode)}</td>
-    <td>${safe(p.type)}</td>
+    <td>${safe(p.email||"Admin Added")}</td><td>${safe(p.ign)}</td><td>${safe(p.uid)}</td>
+    <td>${safe(p.mode)}</td><td>${safe(p.type)}</td>
     <td><input type="number" min="0" id="kills-${p.id}" value="${Number(p.kills)||0}"></td>
     <td><input type="number" min="0" id="booyah-${p.id}" value="${Number(p.booyah)||0}"></td>
     <td>₹${Number(p.entryFee)||0}</td>
-    <td><select id="payment-${p.id}">
-     <option value="Pending" ${p.paymentStatus==="Pending"?"selected":""}>Pending</option>
-     <option value="Paid" ${p.paymentStatus==="Paid"?"selected":""}>Paid</option>
-    </select></td>
+    <td><select id="payment-${p.id}"><option ${p.paymentStatus==="Pending"?"selected":""}>Pending</option><option ${p.paymentStatus==="Paid"?"selected":""}>Paid</option></select></td>
     <td><input type="number" min="0" id="prize-${p.id}" value="${Number(p.prizeEarned)||0}"></td>
-    <td><select id="prizestatus-${p.id}">
-     <option value="Pending" ${p.prizeStatus==="Pending"?"selected":""}>Pending</option>
-     <option value="Paid" ${p.prizeStatus==="Paid"?"selected":""}>Paid</option>
-    </select></td>
-    <td><button class="btn" onclick="updatePlayer('${p.id}')">Save</button></td>
+    <td><select id="prizestatus-${p.id}"><option ${p.prizeStatus==="Pending"?"selected":""}>Pending</option><option ${p.prizeStatus==="Paid"?"selected":""}>Paid</option></select></td>
+    <td><input id="roomid-${p.id}" placeholder="Room ID"></td>
+    <td><input id="roompass-${p.id}" placeholder="Room Password"></td>
+    <td><button class="btn" onclick="updatePlayer('${p.id}')">Save</button><button class="btn red" onclick="deletePlayer('${p.id}')">Delete</button></td>
    </tr>`).join("");
- }catch(error){
-  tbody.innerHTML="<tr><td colspan='12'>Error: "+safe(error.message)+"</td></tr>";
- }
+ }catch(e){tbody.innerHTML="<tr><td colspan='15'>Error: "+safe(e.message)+"</td></tr>";}
 }
-
 loadSchedule();
-if(countdownTimer)clearInterval(countdownTimer);
-countdownTimer=setInterval(updateScheduleView,1000);
+setInterval(updateScheduleView,1000);
 </script>
 </body>
 </html>
