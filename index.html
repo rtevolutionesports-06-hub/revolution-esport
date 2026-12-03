@@ -1,437 +1,1266 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>REVOLUTION ESPORTS</title>
+
 <style>
-:root{--red:#ff2020;--gold:#ffd21f;--bg:#090909;--panel:#171717}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
-header{background:#111;border-bottom:2px solid var(--red);padding:14px;text-align:center;position:sticky;top:0;z-index:10}
-.logo{width:85px;height:85px;border-radius:50%;object-fit:cover;border:3px solid var(--red)}
-header h1{color:var(--gold);margin:8px}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
-button{cursor:pointer}
-nav button,.btn{background:#252525;color:white;border:1px solid var(--red);padding:10px 14px;border-radius:8px;font-weight:bold}
-nav button.active,.btn{background:var(--red)}
-main{max-width:1050px;margin:auto;padding:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#eaf5ff,#f5edff,#fff);
+  color:#202b46;min-height:100vh
+}
+header{
+  background:linear-gradient(120deg,#5268d9,#8155cf);
+  color:white;text-align:center;padding:24px 12px
+}
+.logo{
+  width:85px;height:85px;border-radius:50%;
+  object-fit:cover;border:4px solid white;margin-bottom:10px
+}
+header h1{font-size:27px}
+header p{margin-top:8px}
+.language-box{margin-top:15px}
+.language-box label{display:block;margin-bottom:7px}
+.language-box select{
+  max-width:280px;margin:auto;background:white;color:#222
+}
+nav{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  padding:13px;background:#ffffffed;position:sticky;top:0;z-index:10;
+  box-shadow:0 3px 12px #28375b12
+}
+button,.btn{
+  border:0;border-radius:25px;padding:11px 17px;
+  background:#596bd6;color:white;font-weight:bold;
+  cursor:pointer;text-decoration:none;display:inline-block
+}
+button:hover,.btn:hover{opacity:.85}
+.btn.purple{background:#8755c9}
+.btn.green{background:#168d75}
+.btn.red{background:#dc5267}
+main{max-width:1050px;margin:auto;padding:20px 14px}
 .page{display:none}
 .page.active{display:block}
-.hero,.card{background:linear-gradient(145deg,#260000,#171717);border:1px solid #682020;border-radius:13px;padding:18px;margin:14px 0}
-.hero{text-align:center;padding:35px 15px}
-h2,h3{color:var(--gold)}
-.hero h2{font-size:34px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.tournament{text-align:center}
-.price{font-size:25px;color:var(--gold);font-weight:bold}
-input,select{width:100%;padding:12px;margin:7px 0 14px;background:#080808;color:white;border:1px solid #555;border-radius:7px}
-label{font-weight:bold}
-.muted{color:#bbb}
-.notice{background:#251400;padding:12px;border:1px solid #8b6500;border-radius:8px}
-.stat{font-size:25px;color:var(--gold);font-weight:bold}
-table{width:100%;border-collapse:collapse;min-width:620px}
-td,th{text-align:left;padding:10px;border-bottom:1px solid #444}
-th{color:var(--gold)}
+.card{
+  background:white;border:1px solid #e5e9fa;border-radius:18px;
+  padding:22px;margin:15px 0;box-shadow:0 7px 25px #5268a015
+}
+h2{color:#5268d9;margin-bottom:14px}
+h3{color:#7652c4;margin:12px 0}
+p{line-height:1.7}
+.hero{
+  text-align:center;padding:35px 18px;
+  background:linear-gradient(135deg,#dceaff,#eee1ff);
+  border-radius:22px
+}
+.hero h2{font-size:30px}
+.tagline{color:#7953c4;font-weight:bold;margin:12px 0}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;margin-top:15px
+}
+.mode-card{
+  padding:19px;border-radius:16px;
+  background:linear-gradient(140deg,#f0f5ff,#f8efff);
+  border:1px solid #dce2fa
+}
+.price{font-size:24px;color:#7550c7;font-weight:bold;margin:10px 0}
+input,select,textarea{
+  width:100%;padding:12px;margin:7px 0 14px;
+  border:1px solid #ccd5ed;border-radius:10px;
+  background:#fbfcff;font-size:15px;color:#202b46
+}
+label{font-weight:bold;font-size:14px}
+table{width:100%;border-collapse:collapse;margin-top:12px;min-width:650px}
+th,td{padding:11px;border-bottom:1px solid #e5e9f5;text-align:left}
+th{background:#edf0ff;color:#4c5fc1}
 .table-wrap{overflow-x:auto}
+.small{font-size:13px;color:#68738c}
+.notice{
+  padding:13px;background:#f0f4ff;border-left:4px solid #6475d9;
+  border-radius:8px;margin:12px 0
+}
+footer{background:#e6eaff;text-align:center;padding:22px;color:#52618a;margin-top:25px}
 .hidden{display:none!important}
-footer{text-align:center;padding:22px;color:#aaa;border-top:1px solid #511}
-.btn.gold{background:var(--gold);color:#111;border:0}
-li{margin:10px 0;line-height:1.5}
+hr{border:0;border-top:1px solid #e5e9f5;margin:15px 0}
+#google_translate_element{display:none!important}
+.goog-te-banner-frame{display:none!important}
+body{top:0!important}
+@media(max-width:600px){
+  header h1{font-size:22px}
+  nav button{padding:9px 12px;font-size:12px}
+  .card{padding:16px}
+  .hero h2{font-size:24px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<img src="profile.jpeg" class="logo" alt="REVOLUTION ESPORTS">
-<h1>REVOLUTION ESPORTS</h1>
-<div class="muted">TRUSTED TOURNAMENT • आपका अपना Tournament</div>
-<nav>
-<button class="active" data-page="home">Home</button>
-<button data-page="tournaments">Tournaments</button>
-<button data-page="leaderboard">Leaderboard</button>
-<button data-page="live">Live Updates</button>
-<button data-page="register">Registration</button>
-<button data-page="contact">Contact</button>
-<button data-page="admin">Admin Login</button>
-</nav>
+  <img src="profile.jpeg" class="logo" alt="Revolution Esports Logo"
+       onerror="this.style.display='none'">
+  <h1>REVOLUTION ESPORTS</h1>
+  <p>TRUSTED TOURNAMENT — आपका अपना Tournament</p>
+
+  <div class="language-box">
+    <label for="languageSelect">🌐 Select Language / भाषा चुनें</label>
+    <select id="languageSelect" onchange="changeLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी - Hindi</option>
+      <option value="as">অসমীয়া - Assamese</option>
+      <option value="bn">বাংলা - Bengali</option>
+      <option value="brx">बड़ो - Bodo</option>
+      <option value="doi">डोगरी - Dogri</option>
+      <option value="gu">ગુજરાતી - Gujarati</option>
+      <option value="kn">ಕನ್ನಡ - Kannada</option>
+      <option value="ks">कॉशुर - Kashmiri</option>
+      <option value="kok">कोंकणी - Konkani</option>
+      <option value="mai">मैथिली - Maithili</option>
+      <option value="ml">മലയാളം - Malayalam</option>
+      <option value="mni">মেইতেই - Manipuri</option>
+      <option value="mr">मराठी - Marathi</option>
+      <option value="ne">नेपाली - Nepali</option>
+      <option value="or">ଓଡ଼ିଆ - Odia</option>
+      <option value="pa">ਪੰਜਾਬੀ - Punjabi</option>
+      <option value="sa">संस्कृतम् - Sanskrit</option>
+      <option value="sat">संताली - Santali</option>
+      <option value="sd">سنڌي - Sindhi</option>
+      <option value="ta">தமிழ் - Tamil</option>
+      <option value="te">తెలుగు - Telugu</option>
+      <option value="ur">اردو - Urdu</option>
+      <option value="en">Hinglish</option>
+    </select>
+    <p style="font-size:12px">Choose your preferred language</p>
+  </div>
 </header>
 
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('tournaments')">Tournaments</button>
+  <button onclick="showPage('leaderboard')">Leaderboard</button>
+  <button onclick="showPage('updates')">Live Updates</button>
+  <button onclick="showPage('registration')">Registration</button>
+  <button onclick="showPage('contact')">Contact</button>
+  <button onclick="showPage('admin')">Admin Login</button>
+</nav>
+
 <main>
+
 <section class="page active" id="home">
-<div class="hero">
-<h2>WELCOME TO REVOLUTION ESPORTS</h2>
-<h3>🔥 FREE FIRE TOURNAMENTS 🔥</h3>
-<p>Show your skills. Get kills. Win matches. Become Champion!</p>
-<button class="btn gold" data-go="tournaments">View Tournaments</button>
-<button class="btn" data-go="register">Register Now</button>
-</div>
+  <div class="hero">
+    <h2>WELCOME TO REVOLUTION ESPORTS</h2>
+    <p class="tagline">TRUSTED TOURNAMENT — आपका अपना Tournament</p>
+    <p>खेलो, जीतो और अपनी पहचान बनाओ!</p>
+    <br>
+    <button class="btn purple" onclick="showPage('tournaments')">View Tournaments</button>
+    <button class="btn" onclick="showPage('registration')">Register Now</button>
+  </div>
 
-<div class="card">
-<h2>🏆 OUR TOURNAMENTS</h2>
-<div class="grid">
-<div class="card tournament">
-<h3>🔥 FREE FIRE SOLO</h3>
-<div class="price">₹10</div>
-<p>Per Player Entry Fee</p>
-<p>Prize Pool मैच के बाद तय होगा</p>
-<button class="btn" data-go="register" data-mode="BR SOLO">Register Now</button>
-</div>
-<div class="card tournament">
-<h3>⚔️ FREE FIRE DUO</h3>
-<div class="price">₹20</div>
-<p>Per Team Entry Fee (2 Players)</p>
-<p>Prize Pool मैच के बाद तय होगा</p>
-<button class="btn" data-go="register" data-mode="2V2">Register Now</button>
-</div>
-<div class="card tournament">
-<h3>👑 FREE FIRE SQUAD</h3>
-<div class="price">₹40</div>
-<p>Per Team Entry Fee (4 Players)</p>
-<p>Prize Pool मैच के बाद तय होगा</p>
-<button class="btn" data-go="register" data-mode="BR SQUAD">Register Now</button>
-</div>
-</div>
-</div>
+  <div class="card">
+    <h2>🎮 Available Match Modes</h2>
+    <div class="grid">
+      <div class="mode-card"><h3>🐺 Lone Wolf</h3><p>Solo Match</p><div class="price">₹10</div></div>
+      <div class="mode-card"><h3>⚔️ 1v1</h3><p>One versus One</p><div class="price">₹10 / Player</div></div>
+      <div class="mode-card"><h3>🔥 BR Duo</h3><p>2 Players Team</p><div class="price">₹20 / Team</div></div>
+      <div class="mode-card"><h3>👑 Squad</h3><p>4 Players Team</p><div class="price">₹40 / Team</div></div>
+    </div>
+  </div>
 
-<div class="card">
-<h2>📜 TOURNAMENT RULES</h2>
-<ul>
-<li>Solo Tournament में किसी दूसरे खिलाड़ी के साथ Team-Up करना मना है।</li>
-<li>Duo Tournament में अपनी Registered Team के अलावा किसी अन्य खिलाड़ी या टीम के साथ Team-Up मना है।</li>
-<li>Squad Tournament में अपनी Registered Team के अलावा किसी अन्य खिलाड़ी या टीम के साथ Team-Up मना है।</li>
-<li>किसी भी Mode में Monster Truck का इस्तेमाल करना मना है।</li>
-<li>Hacker या Cheating की शिकायत मिलने पर जाँच की जाएगी।</li>
-<li>Cheating से मैच निष्पक्ष रूप से प्रभावित होने पर Tournament दोबारा कराया जा सकता है। अगर Re-match संभव नहीं हुआ, तो प्रभावित खिलाड़ियों की Entry Fee वापस की जाएगी।</li>
-<li>नियम तोड़ने पर जाँच के बाद खिलाड़ी या टीम Disqualify की जा सकती है।</li>
-</ul>
-</div>
+  <div class="card">
+    <h2>🏆 Prize Pool</h2>
+    <p>Prize Pool हर Tournament में भाग लेने वाले खिलाड़ियों और टीमों की संख्या तथा कुल Entry Collection के आधार पर मैच के बाद तय होगा।</p>
+  </div>
 
-<div class="card">
-<h2>🎯 SCORING SYSTEM</h2>
-<div class="grid">
-<div class="card">
-<h3>BR MODE</h3>
-<div class="price">1 Kill = 1 Point</div>
-<p>Ranking total Kills के आधार पर होगी।</p>
-</div>
-<div class="card">
-<h3>CS MODE</h3>
-<div class="price">1 Booyah = 1 Win</div>
-<p>Ranking total Booyah के आधार पर होगी।</p>
-</div>
-</div>
-</div>
+  <div class="card">
+    <h2>📜 Tournament Rules</h2>
+    <p>1. Solo में किसी दूसरे खिलाड़ी के साथ Team-Up करना मना है।</p>
+    <p>2. Duo में केवल Registered Duo Partner के साथ खेल सकते हैं।</p>
+    <p>3. Squad में केवल Registered Squad के साथ खेल सकते हैं।</p>
+    <p>4. किसी भी Mode में Monster Truck इस्तेमाल करना मना है।</p>
+    <p>5. Hacking या Cheating की शिकायत की जाँच की जाएगी।</p>
+    <p>6. मैच निष्पक्ष तरीके से जारी रखना संभव न होने पर Rematch कराया जा सकता है।</p>
+    <p>7. Rematch संभव न होने पर प्रभावित खिलाड़ियों की Entry Fee Refund की जाएगी।</p>
+    <p>8. जाँच के बाद दोषी पाए जाने पर Disqualification हो सकता है।</p>
+  </div>
+
+  <div class="card">
+    <h2>📊 Scoring System</h2>
+    <p><b>BR:</b> 1 Kill = 1 Point</p>
+    <p><b>CS:</b> 1 Booyah = 1 Win</p>
+  </div>
 </section>
 
 <section class="page" id="tournaments">
-<div class="card">
-<h2>🏆 TOURNAMENT ENTRY FEES</h2>
-<div class="grid">
-<div class="card"><h3>SOLO</h3><div class="price">₹10</div><p>Per Player</p></div>
-<div class="card"><h3>DUO</h3><div class="price">₹20</div><p>Per Team (2 Players)</p></div>
-<div class="card"><h3>SQUAD</h3><div class="price">₹40</div><p>Per Team (4 Players)</p></div>
-</div>
-<p class="notice">Prize Pool हर Tournament में अलग होगा। टीमों की संख्या और जमा Entry Fees के अनुसार मैच खत्म होने के बाद तय किया जाएगा। कोई Fixed Prize Pool नहीं है।</p>
-</div>
-<div class="card">
-<h2>📜 TOURNAMENT RULES</h2>
-<ul>
-<li>Solo, Duo और Squad में अपनी Registered Team के अलावा किसी के साथ Team-Up करना मना है।</li>
-<li>किसी भी Mode में Monster Truck इस्तेमाल करना मना है।</li>
-<li>Hacker या Cheating मिलने पर जाँच की जाएगी।</li>
-<li>मैच निष्पक्ष रूप से पूरा न हो सके तो Tournament दोबारा कराया जा सकता है। Re-match संभव न होने पर प्रभावित खिलाड़ियों की Entry Fee वापस की जाएगी।</li>
-<li>नियम तोड़ने पर Disqualification हो सकती है।</li>
-</ul>
-</div>
+  <div class="card">
+    <h2>🏆 OUR TOURNAMENTS</h2>
+    <p>अपना Match Mode चुनें और Registration करें।</p>
+    <div class="grid">
+      <div class="mode-card"><h3>🐺 Lone Wolf</h3><p>Solo Match</p><div class="price">₹10</div><button class="btn" onclick="selectMode('Lone Wolf')">Register</button></div>
+      <div class="mode-card"><h3>⚔️ 1v1</h3><p>One versus One</p><div class="price">₹10 / Player</div><button class="btn" onclick="selectMode('1v1')">Register</button></div>
+      <div class="mode-card"><h3>🔥 BR Duo</h3><p>2 Players Team</p><div class="price">₹20 / Team</div><button class="btn" onclick="selectMode('BR Duo')">Register</button></div>
+      <div class="mode-card"><h3>👑 Squad</h3><p>4 Players Team</p><div class="price">₹40 / Team</div><button class="btn" onclick="selectMode('Squad')">Register</button></div>
+    </div>
+    <div class="notice">Prize Pool मैच के बाद वास्तविक भागीदारी और Entry Collection के अनुसार तय होगा।</div>
+  </div>
 </section>
 
 <section class="page" id="leaderboard">
-<div class="card">
-<h2>🏆 LEADERBOARD</h2>
-<h3>🔥 BR RANKING — KILLS</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Rank</th><th>Player / Team</th><th>UID</th><th>Kills</th><th>Points</th></tr></thead>
-<tbody id="brRows"><tr><td colspan="5">Login के बाद उपलब्ध रिकॉर्ड यहाँ दिखेंगे।</td></tr></tbody>
-</table>
-</div>
-<h3>⚔️ CS RANKING — BOOYAH</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Rank</th><th>Player / Team</th><th>UID</th><th>Booyah</th><th>Wins</th></tr></thead>
-<tbody id="csRows"><tr><td colspan="5">Login के बाद उपलब्ध रिकॉर्ड यहाँ दिखेंगे।</td></tr></tbody>
-</table>
-</div>
-<p class="muted">Leaderboard Admin द्वारा दर्ज किए गए परिणामों से अपडेट होगा।</p>
-</div>
+  <div class="card">
+    <h2>🥇 LEADERBOARD</h2>
+    <p>BR और CS की Scoring अलग-अलग रखी जाएगी।</p>
+    <div class="notice">Latest Leaderboard देखने के लिए Admin Dashboard में Login करें।</div>
+    <button class="btn" onclick="showPage('admin')">Admin Login</button>
+  </div>
 </section>
 
-<section class="page" id="live">
-<div class="card">
-<h2>🔴 LIVE UPDATES</h2>
-<p>Match updates और announcements के लिए हमारे WhatsApp Channel से जुड़ें।</p>
-<a href="https://whatsapp.com/channel/0029VbEkZmJUM2byUfYCK2z" target="_blank">Join WhatsApp Channel</a>
-</div>
+<section class="page" id="updates">
+  <div class="card">
+    <h2>📢 LIVE UPDATES</h2>
+    <p>Tournament की नई जानकारी के लिए हमारे WhatsApp Channel से जुड़ें।</p>
+    <br>
+    <a class="btn green" href="https://whatsapp.com/channel/0029VbEkZmJUM2byUfYCK2z" target="_blank" rel="noopener">Join WhatsApp Channel</a>
+  </div>
 </section>
 
-<section class="page" id="register">
-<div class="card">
-<h2>📝 TOURNAMENT REGISTRATION</h2>
-<p class="notice">Paid Entry: Solo ₹10 | Duo ₹20 प्रति टीम | Squad ₹40 प्रति टीम</p>
-<form id="registrationForm">
-<label>Player Name / Team Name</label><input id="playerName" required>
-<label>Free Fire UID</label><input id="playerUid" required>
-<label>WhatsApp Number</label><input id="playerPhone" type="tel" required>
-<label>Match Mode</label>
-<select id="matchMode" required>
-<option value="">Select Mode</option>
-<option>BR SOLO</option>
-<option>BR SQUAD</option>
-<option>2V2</option>
-<option>CLASH SQUAD</option>
-</select>
-<label>Tournament Name</label><input id="tournamentName" required>
-<button class="btn" type="submit">Send Registration</button>
-</form>
-<p class="muted">Registration details Instagram पर भेजने के लिए कॉपी होंगी।</p>
-</div>
+<section class="page" id="registration">
+  <div class="card">
+    <h2>📝 TOURNAMENT REGISTRATION</h2>
+    <p>नीचे अपनी सही जानकारी भरें।</p>
+    <form id="registrationForm">
+      <label>Player / Team Name</label>
+      <input id="regName" required placeholder="अपना नाम या Team Name">
+
+      <label>Free Fire UID</label>
+      <input id="regUid" required placeholder="अपना UID">
+
+      <label>Match Type</label>
+      <select id="regMatch"><option value="BR">BR</option><option value="CS">CS</option></select>
+
+      <label>Match Mode</label>
+      <select id="regMode">
+        <option value="Lone Wolf">Lone Wolf — ₹10</option>
+        <option value="1v1">1v1 — ₹10</option>
+        <option value="BR Duo">BR Duo — ₹20 / Team</option>
+        <option value="Squad">Squad — ₹40 / Team</option>
+      </select>
+
+      <label>Team Members / Partner UID (अगर लागू हो)</label>
+      <textarea id="regMembers" rows="3" placeholder="अपने Teammates के नाम और UID"></textarea>
+
+      <button class="btn" type="submit">Submit Registration</button>
+    </form>
+    <p class="small">Registration Details Copy होंगी और Instagram खुलेगा। यह Form अपने आप Database में Save नहीं होता। Payment की पुष्टि Admin से करें।</p>
+  </div>
 </section>
 
 <section class="page" id="contact">
-<div class="card">
-<h2>📞 CONTACT US</h2>
-<p>Instagram: <a href="https://www.instagram.com/revolution.esports.6/" target="_blank">@revolution.esports.6</a></p>
-<p>WhatsApp: <a href="https://whatsapp.com/channel/0029VbEkZmJUM2byUfYCK2z" target="_blank">Join Channel</a></p>
-</div>
+  <div class="card" style="text-align:center">
+    <h2>📞 CONTACT US</h2>
+    <p>हमसे जुड़ने के लिए नीचे दिए गए बटन पर क्लिक करें।</p>
+    <br>
+    <a class="btn purple" href="https://www.instagram.com/revolution.esports.6/" target="_blank" rel="noopener">📸 Instagram</a>
+    <a class="btn green" href="https://whatsapp.com/channel/0029VbEkZmJUM2byUfYCK2z" target="_blank" rel="noopener">💬 WhatsApp Channel</a>
+  </div>
 </section>
 
 <section class="page" id="admin">
-<div class="card" id="loginBox">
-<h2>🔐 ADMIN LOGIN</h2>
-<label>Email</label><input id="adminEmail" type="email">
-<label>Password</label><input id="adminPassword" type="password">
-<button class="btn" id="loginButton">Login</button>
-<p id="loginMessage" class="muted"></p>
-</div>
+  <div class="card" id="loginBox">
+    <h2>🔐 ADMIN LOGIN</h2>
+    <p>यह Login केवल Authorized Admin के लिए है।</p>
+    <form id="loginForm">
+      <label>Email</label>
+      <input type="email" id="adminEmail" required placeholder="Admin Email">
+      <label>Password</label>
+      <input type="password" id="adminPassword" required placeholder="Password">
+      <button class="btn" type="submit">Login</button>
+    </form>
+    <p id="loginMessage"></p>
+  </div>
 
-<div id="dashboard" class="hidden">
-<div class="card">
-<h2>⚙️ ADMIN DASHBOARD</h2>
-<button class="btn" id="logoutButton">Logout</button>
-</div>
-<div class="grid">
-<div class="card">Total Records<div class="stat" id="totalPlayers">0</div></div>
-<div class="card">Entry Collection<div class="stat" id="totalCollection">₹0</div></div>
-</div>
+  <div class="hidden" id="dashboard">
+    <div class="card">
+      <h2>👑 ADMIN DASHBOARD</h2>
+      <p>Welcome, Admin!</p>
+      <button class="btn red" onclick="logoutAdmin()">Logout</button>
+    </div>
 
-<div class="card">
-<h3>➕ ADD MATCH RESULT</h3>
-<form id="playerForm">
-<label>Player / Team Name</label><input id="recordName" required>
-<label>Free Fire UID</label><input id="recordUid" required>
-<label>Match Type</label>
-<select id="recordType"><option value="BR">BR</option><option value="CS">CS</option></select>
-<label>Match Mode</label>
-<select id="recordMode"><option>SOLO</option><option>DUO</option><option>SQUAD</option><option>CLASH SQUAD</option></select>
-<label>Kills (BR)</label><input id="recordKills" type="number" min="0" value="0">
-<label>Booyah (CS)</label><input id="recordBooyah" type="number" min="0" value="0">
-<label>Entry Fee Collected (₹)</label><input id="recordFee" type="number" min="0" value="0">
-<label>Payment Status</label>
-<select id="recordPayment"><option>Pending</option><option>Paid</option></select>
-<label>Prize Earned (₹)</label><input id="recordPrize" type="number" min="0" value="0">
-<label>Prize Payment Status</label>
-<select id="recordPrizeStatus"><option>Pending</option><option>Paid</option></select>
-<button class="btn" type="submit">Save Result</button>
-</form>
-<p id="recordMessage" class="muted"></p>
-</div>
+    <div class="grid">
+      <div class="card"><h3>Total Records</h3><div class="price" id="totalRecords">0</div></div>
+      <div class="card"><h3>Entry Collection</h3><div class="price" id="totalCollection">₹0</div></div>
+      <div class="card"><h3>Total Prize Paid</h3><div class="price" id="totalPrize">₹0</div></div>
+    </div>
 
-<div class="card">
-<h3>📋 ALL PLAYER RECORDS</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Name</th><th>UID</th><th>Type</th><th>Kills</th><th>Booyah</th><th>Fee</th><th>Payment</th><th>Prize</th><th>Action</th></tr></thead>
-<tbody id="playerRows"><tr><td colspan="9">Loading...</td></tr></tbody>
-</table>
-</div>
-</div>
-</div>
+    <div class="card">
+      <h2>➕ Add Player / Team</h2>
+      <form id="playerForm">
+        <label>Player / Team Name</label>
+        <input id="playerName" required>
+        <label>Free Fire UID</label>
+        <input id="playerUid" required>
+        <label>Match Type</label>
+        <select id="playerMatch"><option>BR</option><option>CS</option></select>
+        <label>Match Mode</label>
+        <select id="playerMode">
+          <option value="Lone Wolf">Lone Wolf</option>
+          <option value="1v1">1v1</option>
+          <option value="BR Duo">BR Duo</option>
+          <option value="Squad">Squad</option>
+        </select>
+        <label>Entry Fee (₹)</label>
+        <input type="number" id="playerFee" min="0" value="10" required>
+        <label>Payment Status</label>
+        <select id="playerPayment"><option value="Pending">Pending</option><option value="Paid">Paid</option></select>
+        <button class="btn" type="submit">Save Player</button>
+      </form>
+      <p id="saveMessage"></p>
+    </div>
+
+    <div class="card">
+      <h2>📋 Player Records & Scores</h2>
+      <p class="small">BR में Kills और CS में Booyah/Win अपडेट करें।</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Name / UID</th><th>Mode</th><th>Type</th>
+            <th>Kills</th><th>Booyah</th><th>Entry</th>
+            <th>Payment</th><th>Prize Earned</th><th>Prize Status</th><th>Action</th>
+          </tr></thead>
+          <tbody id="playersTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🏆 BR Leaderboard — Kills</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Player</th><th>UID</th><th>Kills</th></tr></thead>
+        <tbody id="brBoard"></tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h2>🏆 CS Leaderboard — Booyah</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Player</th><th>UID</th><th>Booyah</th></tr></thead>
+        <tbody id="csBoard"></tbody>
+      </table></div>
+    </div>
+  </div>
 </section>
+
 </main>
 
-<footer>© 2026 REVOLUTION ESPORTS | PLAY HARD • WIN BIG</footer>
+<footer>
+  <p><b>REVOLUTION ESPORTS</b></p>
+  <p>TRUSTED TOURNAMENT — आपका अपना Tournament</p>
+  <p>© 2026 REVOLUTION ESPORTS</p>
+</footer>
+
+<div id="google_translate_element"></div>
 
 <script>
-function showPage(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-window.scrollTo({top:0,behavior:"smooth"});
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({
+    pageLanguage:'en',
+    autoDisplay:false
+  },'google_translate_element');
 }
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
-if(b.dataset.mode)document.getElementById("matchMode").value=b.dataset.mode;
-showPage(b.dataset.go);
-});
 
-document.getElementById("registrationForm").onsubmit=async e=>{
-e.preventDefault();
-const msg=`REVOLUTION ESPORTS REGISTRATION
-Name: ${document.getElementById("playerName").value}
-UID: ${document.getElementById("playerUid").value}
-WhatsApp: ${document.getElementById("playerPhone").value}
-Mode: ${document.getElementById("matchMode").value}
-Tournament: ${document.getElementById("tournamentName").value}`;
-try{
-if(navigator.clipboard && window.isSecureContext){
-await navigator.clipboard.writeText(msg);
-alert("Details copied! Instagram पर जाकर message paste करें।");
-}else{
-alert("Registration details:\n"+msg);
+function changeLanguage(lang){
+  const selector=document.getElementById('languageSelect');
+  const tryTranslate=()=>{
+    const combo=document.querySelector('.goog-te-combo');
+    if(!combo){
+      return false;
+    }
+    combo.value=lang;
+    combo.dispatchEvent(new Event('change'));
+    return true;
+  };
+
+  if(tryTranslate()) return;
+
+  let attempts=0;
+  const timer=setInterval(()=>{
+    attempts++;
+    if(tryTranslate() || attempts>=20){
+      clearInterval(timer);
+      if(attempts>=20 && !document.querySelector('.goog-te-combo')){
+        alert('Translation is still loading. Please refresh and try again.');
+      }
+    }
+  },500);
 }
-}catch(error){alert("Registration details:\n"+msg);}
-window.open("https://www.instagram.com/revolution.esports.6/","_blank");
-};
 </script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import{getFirestore,collection,addDoc,deleteDoc,doc,onSnapshot,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getFirestore,collection,addDoc,getDocs,doc,updateDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyAAtJ3liVfniWsUPt2qr78qtkKPSvqbZas",
-authDomain:"revolution-esports-4cfb0.firebaseapp.com",
-projectId:"revolution-esports-4cfb0",
-storageBucket:"revolution-esports-4cfb0.firebasestorage.app",
-messagingSenderId:"36052745374",
-appId:"1:36052745374:web:1c2d4f5ec1d2fdc60fcf8f",
-measurementId:"G-W3WNP8JTH3"
+  apiKey:"AIzaSyAAtJ3liVfniWsUPt2qr78qtkKPSvqbZas",
+  authDomain:"revolution-esports-4cfb0.firebaseapp.com",
+  projectId:"revolution-esports-4cfb0",
+  storageBucket:"revolution-esports-4cfb0.firebasestorage.app",
+  messagingSenderId:"36052745374",
+  appId:"1:36052745374:web:1c2d4f5ec1d2fdc60fcf8f",
+  measurementId:"G-W3WNP8JTH3"
 };
 
 const ADMIN_UID="895ULNj7qNNGVa9R7ACzvHN6BKA2";
 const app=initializeApp(firebaseConfig);
-const auth=getAuth(app),db=getFirestore(app);
-const $=id=>document.getElementById(id);
-let unsubscribe=null;
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-function showLogin(msg=""){
-$("loginBox").classList.remove("hidden");
-$("dashboard").classList.add("hidden");
-$("loginMessage").textContent=msg;
-if(unsubscribe){unsubscribe();unsubscribe=null;}
-}
+let players=[];
 
-function showDashboard(){
-$("loginBox").classList.add("hidden");
-$("dashboard").classList.remove("hidden");
-loadPlayers();
-}
-
-$("loginButton").onclick=async()=>{
-const email=$("adminEmail").value.trim(),password=$("adminPassword").value;
-if(!email||!password){$("loginMessage").textContent="Email और Password भरें।";return;}
-$("loginMessage").textContent="Logging in...";
-try{
-const result=await signInWithEmailAndPassword(auth,email,password);
-if(result.user.uid!==ADMIN_UID){
-await signOut(auth);
-showLogin("यह Admin account नहीं है।");
-}
-}catch(e){$("loginMessage").textContent="Login failed: "+e.message;}
+window.showPage=function(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
 };
 
-$("logoutButton").onclick=()=>signOut(auth);
+window.selectMode=function(mode){
+  document.getElementById("regMode").value=mode;
+  showPage("registration");
+};
+
+function feeForMode(mode){
+  if(mode==="BR Duo")return 20;
+  if(mode==="Squad")return 40;
+  return 10;
+}
+
+document.getElementById("registrationForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=document.getElementById("regName").value.trim();
+  const uid=document.getElementById("regUid").value.trim();
+  const match=document.getElementById("regMatch").value;
+  const mode=document.getElementById("regMode").value;
+  const members=document.getElementById("regMembers").value.trim();
+  const fee=feeForMode(mode);
+
+  const message=
+`REVOLUTION ESPORTS REGISTRATION
+Name: ${name}
+UID: ${uid}
+Match Type: ${match}
+Match Mode: ${mode}
+Team Members: ${members||"N/A"}
+Entry Fee: ₹${fee}
+
+Please confirm my registration.`;
+
+  try{
+    await navigator.clipboard.writeText(message);
+    alert("Registration details copied. Please send them on Instagram.");
+  }catch(err){
+    alert(message);
+  }
+  window.open("https://www.instagram.com/revolution.esports.6/","_blank");
+});
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=document.getElementById("adminEmail").value.trim();
+  const password=document.getElementById("adminPassword").value;
+  const msg=document.getElementById("loginMessage");
+  msg.textContent="Logging in...";
+
+  try{
+    const result=await signInWithEmailAndPassword(auth,email,password);
+    if(result.user.uid!==ADMIN_UID){
+      await signOut(auth);
+      msg.textContent="You do not have Admin Access.";
+      return;
+    }
+    msg.textContent="Login successful!";
+  }catch(error){
+    msg.textContent="Login failed: "+error.message;
+  }
+});
+
 onAuthStateChanged(auth,user=>{
-if(user&&user.uid===ADMIN_UID)showDashboard();
-else showLogin(user?"Unauthorized account.":"");
+  if(user && user.uid===ADMIN_UID){
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    loadPlayers();
+  }else{
+    document.getElementById("loginBox").classList.remove("hidden");
+    document.getElementById("dashboard").classList.add("hidden");
+  }
 });
 
-function loadPlayers(){
-if(unsubscribe)unsubscribe();
-unsubscribe=onSnapshot(collection(db,"players"),snapshot=>{
-const rows=$("playerRows"),br=$("brRows"),cs=$("csRows");
-rows.innerHTML="";br.innerHTML="";cs.innerHTML="";
-let totalFee=0,brList=[],csList=[];
-
-snapshot.forEach(item=>{
-const p=item.data(),fee=Number(p.entryFee)||0,prize=Number(p.prizeEarned)||0;
-if(p.paymentStatus==="Paid")totalFee+=fee;
-if(p.type==="BR")brList.push({id:item.id,p});
-if(p.type==="CS")csList.push({id:item.id,p});
-
-const tr=document.createElement("tr");
-[p.name,p.uid,p.type,p.kills,p.booyah,"₹"+fee,p.paymentStatus,"₹"+prize].forEach(v=>{
-const td=document.createElement("td");
-td.textContent=v??"";
-tr.appendChild(td);
-});
-
-const td=document.createElement("td"),btn=document.createElement("button");
-btn.textContent="Delete";btn.className="btn";
-btn.onclick=async()=>{
-if(confirm("Record delete करें?")){
-try{await deleteDoc(doc(db,"players",item.id));}
-catch(e){alert(e.message);}
-}
+window.logoutAdmin=async function(){
+  await signOut(auth);
+  document.getElementById("loginMessage").textContent="Logged out.";
 };
-td.appendChild(btn);tr.appendChild(td);rows.appendChild(tr);
+
+document.getElementById("playerForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!auth.currentUser || auth.currentUser.uid!==ADMIN_UID)return;
+
+  const mode=document.getElementById("playerMode").value;
+  const fee=Number(document.getElementById("playerFee").value);
+
+  const player={
+    name:document.getElementById("playerName").value.trim(),
+    uid:document.getElementById("playerUid").value.trim(),
+    type:document.getElementById("playerMatch").value,
+    mode,
+    kills:0,
+    booyah:0,
+    entryFee:fee,
+    paymentStatus:document.getElementById("playerPayment").value,
+    prizeEarned:0,
+    prizeStatus:"Pending",
+    createdAt:serverTimestamp()
+  };
+
+  try{
+    await addDoc(collection(db,"players"),player);
+    document.getElementById("saveMessage").textContent="Player saved successfully!";
+    e.target.reset();
+    loadPlayers();
+  }catch(error){
+    document.getElementById("saveMessage").textContent="Error: "+error.message;
+  }
 });
 
-function ranking(list,field,target){
-list.sort((a,b)=>(Number(b.p[field])||0)-(Number(a.p[field])||0));
-list.forEach((item,i)=>{
-const tr=document.createElement("tr");
-[i+1,item.p.name,item.p.uid,Number(item.p[field])||0,Number(item.p[field])||0].forEach(v=>{
-const td=document.createElement("td");
-td.textContent=v;tr.appendChild(td);
-});
-target.appendChild(tr);
-});
-if(!list.length){
-const tr=document.createElement("tr"),td=document.createElement("td");
-td.colSpan=5;td.textContent="अभी कोई result नहीं है।";
-tr.appendChild(td);target.appendChild(tr);
-}
+function safe(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
 }
 
-ranking(brList,"kills",br);
-ranking(csList,"booyah",cs);
-$("totalPlayers").textContent=snapshot.size;
-$("totalCollection").textContent="₹"+totalFee;
-},error=>{
-$("playerRows").textContent="Data error: "+error.message;
-});
-}
+window.updatePlayer=async function(id){
+  if(!auth.currentUser || auth.currentUser.uid!==ADMIN_UID)return;
 
-$("playerForm").onsubmit=async e=>{
-e.preventDefault();
-if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){
-$("recordMessage").textContent="पहले Admin Login करें।";return;
-}
-const type=$("recordType").value;
-const record={
-name:$("recordName").value.trim(),
-uid:$("recordUid").value.trim(),
-type,
-mode:$("recordMode").value,
-kills:type==="BR"?Number($("recordKills").value)||0:0,
-booyah:type==="CS"?Number($("recordBooyah").value)||0:0,
-entryFee:Number($("recordFee").value)||0,
-paymentStatus:$("recordPayment").value,
-prizeEarned:Number($("recordPrize").value)||0,
-prizeStatus:$("recordPrizeStatus").value,
-createdAt:serverTimestamp()
+  const kills=Number(document.getElementById("kills-"+id).value)||0;
+  const booyah=Number(document.getElementById("booyah-"+id).value)||0;
+  const paymentStatus=document.getElementById("payment-"+id).value;
+  const prizeEarned=Number(document.getElementById("prize-"+id).value)||0;
+  const prizeStatus=document.getElementById("prizestatus-"+id).value;
+
+  try{
+    await updateDoc(doc(db,"players",id),{
+      kills,booyah,paymentStatus,prizeEarned,prizeStatus
+    });
+    alert("Record updated!");
+    loadPlayers();
+  }catch(error){
+    alert("Update failed: "+error.message);
+  }
 };
-try{
-await addDoc(collection(db,"players"),record);
-e.target.reset();
-$("recordMessage").textContent="Result Firebase में save हो गया!";
-}catch(error){
-$("recordMessage").textContent="Save failed: "+error.message;
+
+async function loadPlayers(){
+  if(!auth.currentUser || auth.currentUser.uid!==ADMIN_UID)return;
+
+  const tbody=document.getElementById("playersTable");
+  tbody.innerHTML="<tr><td colspan='10'>Loading...</td></tr>";
+
+  try{
+    const snapshot=await getDocs(collection(db,"players"));
+    players=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+
+    const collectionTotal=players
+      .filter(p=>p.paymentStatus==="Paid")
+      .reduce((sum,p)=>sum+(Number(p.entryFee)||0),0);
+
+    const prizeTotal=players
+      .filter(p=>p.prizeStatus==="Paid")
+      .reduce((sum,p)=>sum+(Number(p.prizeEarned)||0),0);
+
+    document.getElementById("totalRecords").textContent=players.length;
+    document.getElementById("totalCollection").textContent="₹"+collectionTotal;
+    document.getElementById("totalPrize").textContent="₹"+prizeTotal;
+
+    if(!players.length){
+      tbody.innerHTML="<tr><td colspan='10'>No records yet.</td></tr>";
+    }else{
+      tbody.innerHTML=players.map(p=>`
+        <tr>
+          <td>${safe(p.name)}<br><small>${safe(p.uid)}</small></td>
+          <td>${safe(p.mode)}</td>
+          <td>${safe(p.type)}</td>
+          <td><input type="number" min="0" id="kills-${p.id}" value="${Number(p.kills)||0}"></td>
+          <td><input type="number" min="0" id="booyah-${p.id}" value="${Number(p.booyah)||0}"></td>
+          <td>₹${Number(p.entryFee)||0}</td>
+          <td><select id="payment-${p.id}">
+            <option ${p.paymentStatus==="Pending"?"selected":""}>Pending</option>
+            <option ${p.paymentStatus==="Paid"?"selected":""}>Paid</option>
+          </select></td>
+          <td><input type="number" min="0" id="prize-${p.id}" value="${Number(p.prizeEarned)||0}"></td>
+          <td><select id="prizestatus-${p.id}">
+            <option ${p.prizeStatus==="Pending"?"selected":""}>Pending</option>
+            <option ${p.prizeStatus==="Paid"?"selected":""}>Paid</option>
+          </select></td>
+          <td><button class="btn" onclick="updatePlayer('${p.id}')">Save</button></td>
+        </tr>`).join("");
+    }
+
+    const br=players.filter(p=>p.type==="BR")
+      .sort((a,b)=>(Number(b.kills)||0)-(Number(a.kills)||0));
+    const cs=players.filter(p=>p.type==="CS")
+      .sort((a,b)=>(Number(b.booyah)||0)-(Number(a.booyah)||0));
+
+    document.getElementById("brBoard").innerHTML=br.map(p=>
+      `<tr><td>${safe(p.name)}</td><td>${safe(p.uid)}</td><td>${Number(p.kills)||0}</td></tr>`
+    ).join("")||"<tr><td colspan='3'>No BR records</td></tr>";
+
+    document.getElementById("csBoard").innerHTML=cs.map(p=>
+      `<tr><td>${safe(p.name)}</td><td>${safe(p.uid)}</td><td>${Number(p.booyah)||0}</td></tr>`
+    ).join("")||"<tr><td colspan='3'>No CS records</td></tr>";
+
+  }catch(error){
+    tbody.innerHTML="<tr><td colspan='10'>Error: "+safe(error.message)+"</td></tr>";
+  }
 }
-};
 </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REVOLUTION ESPORTS</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#eaf5ff,#f5edff,#fff);
+  color:#202b46;min-height:100vh
+}
+header{
+  background:linear-gradient(120deg,#5268d9,#8155cf);
+  color:white;text-align:center;padding:24px 12px
+}
+.logo{
+  width:85px;height:85px;border-radius:50%;
+  object-fit:cover;border:4px solid white;margin-bottom:10px
+}
+header h1{font-size:27px}
+header p{margin-top:8px}
+.language-box{margin-top:15px}
+.language-box label{display:block;margin-bottom:7px}
+.language-box select{
+  max-width:280px;margin:auto;background:white;color:#222
+}
+nav{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  padding:13px;background:#ffffffed;position:sticky;top:0;z-index:10;
+  box-shadow:0 3px 12px #28375b12
+}
+button,.btn{
+  border:0;border-radius:25px;padding:11px 17px;
+  background:#596bd6;color:white;font-weight:bold;
+  cursor:pointer;text-decoration:none;display:inline-block
+}
+button:hover,.btn:hover{opacity:.85}
+.btn.purple{background:#8755c9}
+.btn.green{background:#168d75}
+.btn.red{background:#dc5267}
+main{max-width:1050px;margin:auto;padding:20px 14px}
+.page{display:none}
+.page.active{display:block}
+.card{
+  background:white;border:1px solid #e5e9fa;border-radius:18px;
+  padding:22px;margin:15px 0;box-shadow:0 7px 25px #5268a015
+}
+h2{color:#5268d9;margin-bottom:14px}
+h3{color:#7652c4;margin:12px 0}
+p{line-height:1.7}
+.hero{
+  text-align:center;padding:35px 18px;
+  background:linear-gradient(135deg,#dceaff,#eee1ff);
+  border-radius:22px
+}
+.hero h2{font-size:30px}
+.tagline{color:#7953c4;font-weight:bold;margin:12px 0}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;margin-top:15px
+}
+.mode-card{
+  padding:19px;border-radius:16px;
+  background:linear-gradient(140deg,#f0f5ff,#f8efff);
+  border:1px solid #dce2fa
+}
+.price{font-size:24px;color:#7550c7;font-weight:bold;margin:10px 0}
+input,select,textarea{
+  width:100%;padding:12px;margin:7px 0 14px;
+  border:1px solid #ccd5ed;border-radius:10px;
+  background:#fbfcff;font-size:15px;color:#202b46
+}
+label{font-weight:bold;font-size:14px}
+table{width:100%;border-collapse:collapse;margin-top:12px;min-width:650px}
+th,td{padding:11px;border-bottom:1px solid #e5e9f5;text-align:left}
+th{background:#edf0ff;color:#4c5fc1}
+.table-wrap{overflow-x:auto}
+.small{font-size:13px;color:#68738c}
+.notice{
+  padding:13px;background:#f0f4ff;border-left:4px solid #6475d9;
+  border-radius:8px;margin:12px 0
+}
+footer{background:#e6eaff;text-align:center;padding:22px;color:#52618a;margin-top:25px}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid #e5e9f5;margin:15px 0}
+#google_translate_element{display:none!important}
+.goog-te-banner-frame{display:none!important}
+body{top:0!important}
+@media(max-width:600px){
+  header h1{font-size:22px}
+  nav button{padding:9px 12px;font-size:12px}
+  .card{padding:16px}
+  .hero h2{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="profile.jpeg" class="logo" alt="Revolution Esports Logo"
+       onerror="this.style.display='none'">
+  <h1>REVOLUTION ESPORTS</h1>
+  <p>TRUSTED TOURNAMENT — आपका अपना Tournament</p>
+
+  <div class="language-box">
+    <label for="languageSelect">🌐 Select Language / भाषा चुनें</label>
+    <select id="languageSelect" onchange="changeLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="hi">हिन्दी - Hindi</option>
+      <option value="as">অসমীয়া - Assamese</option>
+      <option value="bn">বাংলা - Bengali</option>
+      <option value="brx">बड़ो - Bodo</option>
+      <option value="doi">डोगरी - Dogri</option>
+      <option value="gu">ગુજરાતી - Gujarati</option>
+      <option value="kn">ಕನ್ನಡ - Kannada</option>
+      <option value="ks">कॉशुर - Kashmiri</option>
+      <option value="kok">कोंकणी - Konkani</option>
+      <option value="mai">मैथिली - Maithili</option>
+      <option value="ml">മലയാളം - Malayalam</option>
+      <option value="mni">মেইতেই - Manipuri</option>
+      <option value="mr">मराठी - Marathi</option>
+      <option value="ne">नेपाली - Nepali</option>
+      <option value="or">ଓଡ଼ିଆ - Odia</option>
+      <option value="pa">ਪੰਜਾਬੀ - Punjabi</option>
+      <option value="sa">संस्कृतम् - Sanskrit</option>
+      <option value="sat">संताली - Santali</option>
+      <option value="sd">سنڌي - Sindhi</option>
+      <option value="ta">தமிழ் - Tamil</option>
+      <option value="te">తెలుగు - Telugu</option>
+      <option value="ur">اردو - Urdu</option>
+      <option value="en">Hinglish</option>
+    </select>
+    <p style="font-size:12px">Choose your preferred language</p>
+  </div>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('tournaments')">Tournaments</button>
+  <button onclick="showPage('leaderboard')">Leaderboard</button>
+  <button onclick="showPage('updates')">Live Updates</button>
+  <button onclick="showPage('registration')">Registration</button>
+  <button onclick="showPage('contact')">Contact</button>
+  <button onclick="showPage('admin')">Admin Login</button>
+</nav>
+
+<main>
+
+<section class="page active" id="home">
+  <div class="hero">
+    <h2>WELCOME TO REVOLUTION ESPORTS</h2>
+    <p class="tagline">TRUSTED TOURNAMENT — आपका अपना Tournament</p>
+    <p>खेलो, जीतो और अपनी पहचान बनाओ!</p>
+    <br>
+    <button class="btn purple" onclick="showPage('tournaments')">View Tournaments</button>
+    <button class="btn" onclick="showPage('registration')">Register Now</button>
+  </div>
+
+  <div class="card">
+    <h2>🎮 Available Match Modes</h2>
+    <div class="grid">
+      <div class="mode-card"><h3>🐺 Lone Wolf</h3><p>Solo Match</p><div class="price">₹10</div></div>
+      <div class="mode-card"><h3>⚔️ 1v1</h3><p>One versus One</p><div class="price">₹10 / Player</div></div>
+      <div class="mode-card"><h3>🔥 BR Duo</h3><p>2 Players Team</p><div class="price">₹20 / Team</div></div>
+      <div class="mode-card"><h3>👑 Squad</h3><p>4 Players Team</p><div class="price">₹40 / Team</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🏆 Prize Pool</h2>
+    <p>Prize Pool हर Tournament में भाग लेने वाले खिलाड़ियों और टीमों की संख्या तथा कुल Entry Collection के आधार पर मैच के बाद तय होगा।</p>
+  </div>
+
+  <div class="card">
+    <h2>📜 Tournament Rules</h2>
+    <p>1. Solo में किसी दूसरे खिलाड़ी के साथ Team-Up करना मना है।</p>
+    <p>2. Duo में केवल Registered Duo Partner के साथ खेल सकते हैं।</p>
+    <p>3. Squad में केवल Registered Squad के साथ खेल सकते हैं।</p>
+    <p>4. किसी भी Mode में Monster Truck इस्तेमाल करना मना है।</p>
+    <p>5. Hacking या Cheating की शिकायत की जाँच की जाएगी।</p>
+    <p>6. मैच निष्पक्ष तरीके से जारी रखना संभव न होने पर Rematch कराया जा सकता है।</p>
+    <p>7. Rematch संभव न होने पर प्रभावित खिलाड़ियों की Entry Fee Refund की जाएगी।</p>
+    <p>8. जाँच के बाद दोषी पाए जाने पर Disqualification हो सकता है।</p>
+  </div>
+
+  <div class="card">
+    <h2>📊 Scoring System</h2>
+    <p><b>BR:</b> 1 Kill = 1 Point</p>
+    <p><b>CS:</b> 1 Booyah = 1 Win</p>
+  </div>
+</section>
+
+<section class="page" id="tournaments">
+  <div class="card">
+    <h2>🏆 OUR TOURNAMENTS</h2>
+    <p>अपना Match Mode चुनें और Registration करें।</p>
+    <div class="grid">
+      <div class="mode-card"><h3>🐺 Lone Wolf</h3><p>Solo Match</p><div class="price">₹10</div><button class="btn" onclick="selectMode('Lone Wolf')">Register</button></div>
+      <div class="mode-card"><h3>⚔️ 1v1</h3><p>One versus One</p><div class="price">₹10 / Player</div><button class="btn" onclick="selectMode('1v1')">Register</button></div>
+      <div class="mode-card"><h3>🔥 BR Duo</h3><p>2 Players Team</p><div class="price">₹20 / Team</div><button class="btn" onclick="selectMode('BR Duo')">Register</button></div>
+      <div class="mode-card"><h3>👑 Squad</h3><p>4 Players Team</p><div class="price">₹40 / Team</div><button class="btn" onclick="selectMode('Squad')">Register</button></div>
+    </div>
+    <div class="notice">Prize Pool मैच के बाद वास्तविक भागीदारी और Entry Collection के अनुसार तय होगा।</div>
+  </div>
+</section>
+
+<section class="page" id="leaderboard">
+  <div class="card">
+    <h2>🥇 LEADERBOARD</h2>
+    <p>BR और CS की Scoring अलग-अलग रखी जाएगी।</p>
+    <div class="notice">Latest Leaderboard देखने के लिए Admin Dashboard में Login करें।</div>
+    <button class="btn" onclick="showPage('admin')">Admin Login</button>
+  </div>
+</section>
+
+<section class="page" id="updates">
+  <div class="card">
+    <h2>📢 LIVE UPDATES</h2>
+    <p>Tournament की नई जानकारी के लिए हमारे WhatsApp Channel से जुड़ें।</p>
+    <br>
+    <a class="btn green" href="https://whatsapp.com/channel/0029VbEkZmJUM2byUfYCK2z" target="_blank" rel="noopener">Join WhatsApp Channel</a>
+  </div>
+</section>
+
+<section class="page" id="registration">
+  <div class="card">
+    <h2>📝 TOURNAMENT REGISTRATION</h2>
+    <p>नीचे अपनी सही जानकारी भरें।</p>
+    <form id="registrationForm">
+      <label>Player / Team Name</label>
+      <input id="regName" required placeholder="अपना नाम या Team Name">
+
+      <label>Free Fire UID</label>
+      <input id="regUid" required placeholder="अपना UID">
+
+      <label>Match Type</label>
+      <select id="regMatch"><option value="BR">BR</option><option value="CS">CS</option></select>
+
+      <label>Match Mode</label>
+      <select id="regMode">
+        <option value="Lone Wolf">Lone Wolf — ₹10</option>
+        <option value="1v1">1v1 — ₹10</option>
+        <option value="BR Duo">BR Duo — ₹20 / Team</option>
+        <option value="Squad">Squad — ₹40 / Team</option>
+      </select>
+
+      <label>Team Members / Partner UID (अगर लागू हो)</label>
+      <textarea id="regMembers" rows="3" placeholder="अपने Teammates के नाम और UID"></textarea>
+
+      <button class="btn" type="submit">Submit Registration</button>
+    </form>
+    <p class="small">Registration Details Copy होंगी और Instagram खुलेगा। यह Form अपने आप Database में Save नहीं होता। Payment की पुष्टि Admin से करें।</p>
+  </div>
+</section>
+
+<section class="page" id="contact">
+  <div class="card" style="text-align:center">
+    <h2>📞 CONTACT US</h2>
+    <p>हमसे जुड़ने के लिए नीचे दिए गए बटन पर क्लिक करें।</p>
+    <br>
+    <a class="btn purple" href="https://www.instagram.com/revolution.esports.6/" target="_blank" rel="noopener">📸 Instagram</a>
+    <a class="btn green" href="https://whatsapp.com/channel/0029VbEkZmJUM2byUfYCK2z" target="_blank" rel="noopener">💬 WhatsApp Channel</a>
+  </div>
+</section>
+
+<section class="page" id="admin">
+  <div class="card" id="loginBox">
+    <h2>🔐 ADMIN LOGIN</h2>
+    <p>यह Login केवल Authorized Admin के लिए है।</p>
+    <form id="loginForm">
+      <label>Email</label>
+      <input type="email" id="adminEmail" required placeholder="Admin Email">
+      <label>Password</label>
+      <input type="password" id="adminPassword" required placeholder="Password">
+      <button class="btn" type="submit">Login</button>
+    </form>
+    <p id="loginMessage"></p>
+  </div>
+
+  <div class="hidden" id="dashboard">
+    <div class="card">
+      <h2>👑 ADMIN DASHBOARD</h2>
+      <p>Welcome, Admin!</p>
+      <button class="btn red" onclick="logoutAdmin()">Logout</button>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h3>Total Records</h3><div class="price" id="totalRecords">0</div></div>
+      <div class="card"><h3>Entry Collection</h3><div class="price" id="totalCollection">₹0</div></div>
+      <div class="card"><h3>Total Prize Paid</h3><div class="price" id="totalPrize">₹0</div></div>
+    </div>
+
+    <div class="card">
+      <h2>➕ Add Player / Team</h2>
+      <form id="playerForm">
+        <label>Player / Team Name</label>
+        <input id="playerName" required>
+        <label>Free Fire UID</label>
+        <input id="playerUid" required>
+        <label>Match Type</label>
+        <select id="playerMatch"><option>BR</option><option>CS</option></select>
+        <label>Match Mode</label>
+        <select id="playerMode">
+          <option value="Lone Wolf">Lone Wolf</option>
+          <option value="1v1">1v1</option>
+          <option value="BR Duo">BR Duo</option>
+          <option value="Squad">Squad</option>
+        </select>
+        <label>Entry Fee (₹)</label>
+        <input type="number" id="playerFee" min="0" value="10" required>
+        <label>Payment Status</label>
+        <select id="playerPayment"><option value="Pending">Pending</option><option value="Paid">Paid</option></select>
+        <button class="btn" type="submit">Save Player</button>
+      </form>
+      <p id="saveMessage"></p>
+    </div>
+
+    <div class="card">
+      <h2>📋 Player Records & Scores</h2>
+      <p class="small">BR में Kills और CS में Booyah/Win अपडेट करें।</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Name / UID</th><th>Mode</th><th>Type</th>
+            <th>Kills</th><th>Booyah</th><th>Entry</th>
+            <th>Payment</th><th>Prize Earned</th><th>Prize Status</th><th>Action</th>
+          </tr></thead>
+          <tbody id="playersTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🏆 BR Leaderboard — Kills</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Player</th><th>UID</th><th>Kills</th></tr></thead>
+        <tbody id="brBoard"></tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h2>🏆 CS Leaderboard — Booyah</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Player</th><th>UID</th><th>Booyah</th></tr></thead>
+        <tbody id="csBoard"></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><b>REVOLUTION ESPORTS</b></p>
+  <p>TRUSTED TOURNAMENT — आपका अपना Tournament</p>
+  <p>© 2026 REVOLUTION ESPORTS</p>
+</footer>
+
+<div id="google_translate_element"></div>
+
+<script>
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({
+    pageLanguage:'en',
+    autoDisplay:false
+  },'google_translate_element');
+}
+
+function changeLanguage(lang){
+  const selector=document.getElementById('languageSelect');
+  const tryTranslate=()=>{
+    const combo=document.querySelector('.goog-te-combo');
+    if(!combo){
+      return false;
+    }
+    combo.value=lang;
+    combo.dispatchEvent(new Event('change'));
+    return true;
+  };
+
+  if(tryTranslate()) return;
+
+  let attempts=0;
+  const timer=setInterval(()=>{
+    attempts++;
+    if(tryTranslate() || attempts>=20){
+      clearInterval(timer);
+      if(attempts>=20 && !document.querySelector('.goog-te-combo')){
+        alert('Translation is still loading. Please refresh and try again.');
+      }
+    }
+  },500);
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {
+  getFirestore,collection,addDoc,getDocs,doc,updateDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyAAtJ3liVfniWsUPt2qr78qtkKPSvqbZas",
+  authDomain:"revolution-esports-4cfb0.firebaseapp.com",
+  projectId:"revolution-esports-4cfb0",
+  storageBucket:"revolution-esports-4cfb0.firebasestorage.app",
+  messagingSenderId:"36052745374",
+  appId:"1:36052745374:web:1c2d4f5ec1d2fdc60fcf8f",
+  measurementId:"G-W3WNP8JTH3"
+};
+
+const ADMIN_UID="895ULNj7qNNGVa9R7ACzvHN6BKA2";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+let players=[];
+
+window.showPage=function(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.selectMode=function(mode){
+  document.getElementById("regMode").value=mode;
+  showPage("registration");
+};
+
+function feeForMode(mode){
+  if(mode==="BR Duo")return 20;
+  if(mode==="Squad")return 40;
+  return 10;
+}
+
+document.getElementById("registrationForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name=document.getElementById("regName").value.trim();
+  const uid=document.getElementById("regUid").value.trim();
+  const match=document.getElementById("regMatch").value;
+  const mode=document.getElementById("regMode").value;
+  const members=document.getElementById("regMembers").value.trim();
+  const fee=feeForMode(mode);
+
+  const message=
+`REVOLUTION ESPORTS REGISTRATION
+Name: ${name}
+UID: ${uid}
+Match Type: ${match}
+Match Mode: ${mode}
+Team Members: ${members||"N/A"}
+Entry Fee: ₹${fee}
+
+Please confirm my registration.`;
+
+  try{
+    await navigator.clipboard.writeText(message);
+    alert("Registration details copied. Please send them on Instagram.");
+  }catch(err){
+    alert(message);
+  }
+  window.open("https://www.instagram.com/revolution.esports.6/","_blank");
+});
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=document.getElementById("adminEmail").value.trim();
+  const password=document.getElementById("adminPassword").value;
+  const msg=document.getElementById("loginMessage");
+  msg.textContent="Logging in...";
+
+  try{
+    const result=await signInWithEmailAndPassword(auth,email,password);
+    if(result.user.uid!==ADMIN_UID){
+      await signOut(auth);
+      msg.textContent="You do not have Admin Access.";
+      return;
+    }
+    msg.textContent="Login successful!";
+  }catch(error){
+    msg.textContent="Login failed: "+error.message;
+  }
+});
+
+onAuthStateChanged(auth,user=>{
+  if(user && user.uid===ADMIN_UID){
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+    loadPlayers();
+  }else{
+    document.getElementById("loginBox").classList.remove("hidden");
+    document.getElementById("dashboard").classList.add("hidden");
+  }
+});
+
+window.logoutAdmin=async function(){
+  await signOut(auth);
+  document.getElementById("loginMessage").textContent="Logged out.";
+};
+
+document.getElementById("playerForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!auth.currentUser || auth.currentUser.uid!==ADMIN_UID)return;
+
+  const mode=document.getElementById("playerMode").value;
+  const fee=Number(document.getElementById("playerFee").value);
+
+  const player={
+    name:document.getElementById("playerName").value.trim(),
+    uid:document.getElementById("playerUid").value.trim(),
+    type:document.getElementById("playerMatch").value,
+    mode,
+    kills:0,
+    booyah:0,
+    entryFee:fee,
+    paymentStatus:document.getElementById("playerPayment").value,
+    prizeEarned:0,
+    prizeStatus:"Pending",
+    createdAt:serverTimestamp()
+  };
+
+  try{
+    await addDoc(collection(db,"players"),player);
+    document.getElementById("saveMessage").textContent="Player saved successfully!";
+    e.target.reset();
+    loadPlayers();
+  }catch(error){
+    document.getElementById("saveMessage").textContent="Error: "+error.message;
+  }
+});
+
+function safe(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+window.updatePlayer=async function(id){
+  if(!auth.currentUser || auth.currentUser.uid!==ADMIN_UID)return;
+
+  const kills=Number(document.getElementById("kills-"+id).value)||0;
+  const booyah=Number(document.getElementById("booyah-"+id).value)||0;
+  const paymentStatus=document.getElementById("payment-"+id).value;
+  const prizeEarned=Number(document.getElementById("prize-"+id).value)||0;
+  const prizeStatus=document.getElementById("prizestatus-"+id).value;
+
+  try{
+    await updateDoc(doc(db,"players",id),{
+      kills,booyah,paymentStatus,prizeEarned,prizeStatus
+    });
+    alert("Record updated!");
+    loadPlayers();
+  }catch(error){
+    alert("Update failed: "+error.message);
+  }
+};
+
+async function loadPlayers(){
+  if(!auth.currentUser || auth.currentUser.uid!==ADMIN_UID)return;
+
+  const tbody=document.getElementById("playersTable");
+  tbody.innerHTML="<tr><td colspan='10'>Loading...</td></tr>";
+
+  try{
+    const snapshot=await getDocs(collection(db,"players"));
+    players=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+
+    const collectionTotal=players
+      .filter(p=>p.paymentStatus==="Paid")
+      .reduce((sum,p)=>sum+(Number(p.entryFee)||0),0);
+
+    const prizeTotal=players
+      .filter(p=>p.prizeStatus==="Paid")
+      .reduce((sum,p)=>sum+(Number(p.prizeEarned)||0),0);
+
+    document.getElementById("totalRecords").textContent=players.length;
+    document.getElementById("totalCollection").textContent="₹"+collectionTotal;
+    document.getElementById("totalPrize").textContent="₹"+prizeTotal;
+
+    if(!players.length){
+      tbody.innerHTML="<tr><td colspan='10'>No records yet.</td></tr>";
+    }else{
+      tbody.innerHTML=players.map(p=>`
+        <tr>
+          <td>${safe(p.name)}<br><small>${safe(p.uid)}</small></td>
+          <td>${safe(p.mode)}</td>
+          <td>${safe(p.type)}</td>
+          <td><input type="number" min="0" id="kills-${p.id}" value="${Number(p.kills)||0}"></td>
+          <td><input type="number" min="0" id="booyah-${p.id}" value="${Number(p.booyah)||0}"></td>
+          <td>₹${Number(p.entryFee)||0}</td>
+          <td><select id="payment-${p.id}">
+            <option ${p.paymentStatus==="Pending"?"selected":""}>Pending</option>
+            <option ${p.paymentStatus==="Paid"?"selected":""}>Paid</option>
+          </select></td>
+          <td><input type="number" min="0" id="prize-${p.id}" value="${Number(p.prizeEarned)||0}"></td>
+          <td><select id="prizestatus-${p.id}">
+            <option ${p.prizeStatus==="Pending"?"selected":""}>Pending</option>
+            <option ${p.prizeStatus==="Paid"?"selected":""}>Paid</option>
+          </select></td>
+          <td><button class="btn" onclick="updatePlayer('${p.id}')">Save</button></td>
+        </tr>`).join("");
+    }
+
+    const br=players.filter(p=>p.type==="BR")
+      .sort((a,b)=>(Number(b.kills)||0)-(Number(a.kills)||0));
+    const cs=players.filter(p=>p.type==="CS")
+      .sort((a,b)=>(Number(b.booyah)||0)-(Number(a.booyah)||0));
+
+    document.getElementById("brBoard").innerHTML=br.map(p=>
+      `<tr><td>${safe(p.name)}</td><td>${safe(p.uid)}</td><td>${Number(p.kills)||0}</td></tr>`
+    ).join("")||"<tr><td colspan='3'>No BR records</td></tr>";
+
+    document.getElementById("csBoard").innerHTML=cs.map(p=>
+      `<tr><td>${safe(p.name)}</td><td>${safe(p.uid)}</td><td>${Number(p.booyah)||0}</td></tr>`
+    ).join("")||"<tr><td colspan='3'>No CS records</td></tr>";
+
+  }catch(error){
+    tbody.innerHTML="<tr><td colspan='10'>Error: "+safe(error.message)+"</td></tr>";
+  }
+}
+</script>
+
 </body>
 </html>
