@@ -42,6 +42,7 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
 </style>
 </head>
 <body>
+
 <header>
  <div class="header-content">
   <img class="logo" src="profile.jpeg" alt="Revolution Esports Logo">
@@ -77,6 +78,7 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
 </nav>
 
 <main>
+
 <section class="page active" id="home">
  <div class="card" style="text-align:center">
   <h2>WELCOME TO REVOLUTION ESPORTS</h2>
@@ -216,6 +218,7 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
    <h2>👑 ADMIN DASHBOARD</h2>
    <button class="btn red" onclick="logoutAdmin()">Logout</button>
   </div>
+
   <div class="card">
    <h2>📅 TOURNAMENT SCHEDULE SETTINGS</h2>
    <form id="scheduleForm">
@@ -223,15 +226,19 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
     <label>Tournament Start Time</label><input type="time" id="scheduleTime" required>
     <label>Registration Closing Date</label><input type="date" id="closeDate" required>
     <label>Registration Closing Time</label><input type="time" id="closeTime" required>
-    <button class="btn purple">Save Tournament Schedule</button>
+    <button class="btn purple" type="submit">Save Tournament Schedule</button>
+    <button class="btn red" type="button" onclick="resetTournamentSchedule()">Reset Tournament Time</button>
    </form>
+   <p class="notice">Reset करने पर सभी Tournament Date और Time हट जाएँगी। Players, Payments और Scores सुरक्षित रहेंगे।</p>
    <p id="scheduleMessage"></p>
   </div>
+
   <div class="grid">
    <div class="card"><h3>Total Registrations</h3><div class="price" id="totalRecords">0</div></div>
    <div class="card"><h3>Paid Entry Collection</h3><div class="price" id="totalCollection">₹0</div></div>
    <div class="card"><h3>Total Prize Paid</h3><div class="price" id="totalPrize">₹0</div></div>
   </div>
+
   <div class="card">
    <h2>📋 Registrations, Payments & Room Details</h2>
    <p class="small">Payment Paid करने के बाद उस खिलाड़ी के लिए Room ID और Password सेट करें। Save दबाएँ।</p>
@@ -272,7 +279,7 @@ import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,si
 import {getFirestore,collection,addDoc,getDocs,doc,updateDoc,setDoc,getDoc,deleteDoc,serverTimestamp,query,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyAAtJ3liVfniWsUPt2qr78qtkKPSvqbZas",
+ apiKey:"AIzaSyAAtJ3liVfniWsUPt2qr78qtkPSvqbZas",
  authDomain:"revolution-esports-4cfb0.firebaseapp.com",
  projectId:"revolution-esports-4cfb0",
  storageBucket:"revolution-esports-4cfb0.firebasestorage.app",
@@ -297,7 +304,10 @@ window.showPage=function(id){
  if(id==="registration")refreshRegistrationStatus();
  if(id==="player")loadMyRegistrations();
 };
-window.selectMode=function(mode){document.getElementById("regMode").value=mode;showPage("registration");};
+window.selectMode=function(mode){
+ document.getElementById("regMode").value=mode;
+ showPage("registration");
+};
 
 function feeForMode(mode){return mode==="BR Duo"?20:mode==="Squad"?40:10;}
 function dateTimeIST(date,time){return date&&time?new Date(date+"T"+time+":00+05:30"):null;}
@@ -320,14 +330,20 @@ window.logoutAdmin=async function(){await signOut(auth);};
 function updateScheduleView(){
  const box=document.getElementById("publicSchedule");
  const countdown=document.getElementById("countdown");
+
  if(!schedule||!schedule.date||!schedule.time){
   box.textContent="Tournament की तारीख और समय अभी घोषित नहीं हुआ है.";
-  countdown.textContent="Schedule Awaited";return;
+  countdown.textContent="Schedule Awaited";
+  refreshRegistrationStatus();
+  return;
  }
+
  box.innerHTML="<b>Match Start:</b> "+safe(displayDate(schedule.date,schedule.time))+
   "<br><b>Registration Closes:</b> "+safe(displayDate(schedule.closeDate,schedule.closeTime));
+
  const start=dateTimeIST(schedule.date,schedule.time);
  const diff=start-new Date();
+
  if(diff<=0)countdown.textContent="Tournament Start Time हो चुका है!";
  else{
   const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000);
@@ -336,55 +352,127 @@ function updateScheduleView(){
  }
  refreshRegistrationStatus();
 }
+
 function refreshRegistrationStatus(){
  const status=document.getElementById("registrationGoogleStatus");
  const button=document.getElementById("registerButton");
  if(!button)return;
+
  if(!schedule||!schedule.closeDate||!schedule.closeTime){
   status.textContent="Registration Schedule घोषित नहीं हुआ है.";
-  button.disabled=true;return;
+  button.disabled=true;
+  return;
  }
+
  if(new Date()>=dateTimeIST(schedule.closeDate,schedule.closeTime)){
-  status.textContent="Registration बंद हो चुका है.";button.disabled=true;
+  status.textContent="Registration बंद हो चुका है.";
+  button.disabled=true;
  }else{
   status.textContent="Registration Open — Closing: "+displayDate(schedule.closeDate,schedule.closeTime);
   button.disabled=false;
  }
 }
+
 async function loadSchedule(){
  try{
   const snap=await getDoc(doc(db,"settings","tournament"));
   schedule=snap.exists()?snap.data():null;
-  if(schedule){
-   document.getElementById("scheduleDate").value=schedule.date||"";
-   document.getElementById("scheduleTime").value=schedule.time||"";
-   document.getElementById("closeDate").value=schedule.closeDate||"";
-   document.getElementById("closeTime").value=schedule.closeTime||"";
-  }
+
+  document.getElementById("scheduleDate").value=schedule?.date||"";
+  document.getElementById("scheduleTime").value=schedule?.time||"";
+  document.getElementById("closeDate").value=schedule?.closeDate||"";
+  document.getElementById("closeTime").value=schedule?.closeTime||"";
+
   updateScheduleView();
- }catch(e){document.getElementById("publicSchedule").textContent="Schedule Error: "+e.message;}
+ }catch(e){
+  document.getElementById("publicSchedule").textContent="Schedule Error: "+e.message;
+ }
 }
+
+/* SAVE SCHEDULE */
 document.getElementById("scheduleForm").addEventListener("submit",async e=>{
- e.preventDefault();if(!isAdmin())return;
- const date=scheduleDate.value,time=scheduleTime.value,closeDate=closeDateInput(),closeTime=closeTimeInput();
- const start=dateTimeIST(date,time),close=dateTimeIST(closeDate,closeTime);
- if(!start||!close||close>=start){scheduleMessage.textContent="Registration Closing Time, Tournament Start से पहले रखें.";return;}
+ e.preventDefault();
+ if(!isAdmin())return;
+
+ const date=document.getElementById("scheduleDate").value;
+ const time=document.getElementById("scheduleTime").value;
+ const closeDate=document.getElementById("closeDate").value;
+ const closeTime=document.getElementById("closeTime").value;
+
+ const start=dateTimeIST(date,time);
+ const close=dateTimeIST(closeDate,closeTime);
+
+ if(!start||!close||close>=start){
+  document.getElementById("scheduleMessage").textContent="Registration Closing Time, Tournament Start से पहले रखें.";
+  return;
+ }
+
  try{
-  await setDoc(doc(db,"settings","tournament"),{date,time,closeDate,closeTime,updatedAt:serverTimestamp()});
-  schedule={date,time,closeDate,closeTime};updateScheduleView();scheduleMessage.textContent="Schedule Saved!";
- }catch(err){scheduleMessage.textContent="Error: "+err.message;}
+  await setDoc(doc(db,"settings","tournament"),{
+   date,time,closeDate,closeTime,updatedAt:serverTimestamp()
+  });
+
+  schedule={date,time,closeDate,closeTime};
+  updateScheduleView();
+  document.getElementById("scheduleMessage").textContent="Schedule Saved!";
+ }catch(err){
+  document.getElementById("scheduleMessage").textContent="Error: "+err.message;
+ }
 });
-function closeDateInput(){return document.getElementById("closeDate").value;}
-function closeTimeInput(){return document.getElementById("closeTime").value;}
+
+/* RESET ALL TOURNAMENT DATES AND TIMES */
+window.resetTournamentSchedule=async function(){
+ if(!isAdmin()){
+  alert("केवल Admin Reset कर सकता है.");
+  return;
+ }
+
+ const confirmReset=confirm("क्या आप Tournament की सभी Date और Time हटाना चाहते हैं? Players, Registration, Payments और Scores सुरक्षित रहेंगे.");
+
+ if(!confirmReset)return;
+
+ try{
+  await deleteDoc(doc(db,"settings","tournament"));
+
+  schedule=null;
+
+  document.getElementById("scheduleDate").value="";
+  document.getElementById("scheduleTime").value="";
+  document.getElementById("closeDate").value="";
+  document.getElementById("closeTime").value="";
+
+  updateScheduleView();
+
+  document.getElementById("scheduleMessage").textContent=
+   "Tournament Schedule Reset हो गया है। Countdown बंद है.";
+
+  alert("सभी Tournament Date और Time Reset हो गए!");
+ }catch(e){
+  document.getElementById("scheduleMessage").textContent="Reset Error: "+e.message;
+  alert("Reset Error: "+e.message);
+ }
+};
 
 document.getElementById("registrationForm").addEventListener("submit",async e=>{
  e.preventDefault();
- if(!auth.currentUser||isAdmin()){alert("पहले Player Google Login करें.");return;}
- if(!schedule||!schedule.closeDate||new Date()>=dateTimeIST(schedule.closeDate,schedule.closeTime)){
-  alert("Registration बंद है या Schedule सेट नहीं है.");return;
+
+ if(!auth.currentUser||isAdmin()){
+  alert("पहले Player Google Login करें.");
+  return;
  }
+
+ if(!schedule||!schedule.closeDate||!schedule.closeTime||
+    new Date()>=dateTimeIST(schedule.closeDate,schedule.closeTime)){
+  alert("Registration बंद है या Schedule सेट नहीं है.");
+  return;
+ }
+
  const email=auth.currentUser.email;
- if(!email){alert("Google Account का Email उपलब्ध नहीं है.");return;}
+ if(!email){
+  alert("Google Account का Email उपलब्ध नहीं है.");
+  return;
+ }
+
  const name=document.getElementById("regName").value.trim();
  const ign=document.getElementById("regIGN").value.trim();
  const uid=document.getElementById("regUid").value.trim();
@@ -392,81 +480,148 @@ document.getElementById("registrationForm").addEventListener("submit",async e=>{
  const mode=document.getElementById("regMode").value;
  const members=document.getElementById("regMembers").value.trim();
  const button=document.getElementById("registerButton");
+
  button.disabled=true;
+
  try{
   const existing=await getDocs(query(collection(db,"players"),where("authUid","==",auth.currentUser.uid)));
-  if(!existing.empty){document.getElementById("registrationMessage").textContent="इस Gmail से पहले ही Registration हो चुका है.";return;}
+
+  if(!existing.empty){
+   document.getElementById("registrationMessage").textContent="इस Gmail से पहले ही Registration हो चुका है.";
+   return;
+  }
+
   await addDoc(collection(db,"players"),{
    authUid:auth.currentUser.uid,email,name,ign,uid,type,mode,members,
    kills:0,booyah:0,entryFee:feeForMode(mode),paymentStatus:"Pending",
    prizeEarned:0,prizeStatus:"Pending",createdAt:serverTimestamp()
   });
+
   document.getElementById("registrationMessage").textContent="Registration सफल! Payment Admin द्वारा Confirm होगा.";
-  e.target.reset();document.getElementById("regEmail").value=email;
- }catch(err){document.getElementById("registrationMessage").textContent="Registration Error: "+err.message;}
- finally{refreshRegistrationStatus();loadMyRegistrations();}
+  e.target.reset();
+  document.getElementById("regEmail").value=email;
+
+ }catch(err){
+  document.getElementById("registrationMessage").textContent="Registration Error: "+err.message;
+ }finally{
+  refreshRegistrationStatus();
+  loadMyRegistrations();
+ }
 });
 
 document.getElementById("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
  try{
-  const result=await signInWithEmailAndPassword(auth,document.getElementById("adminEmail").value.trim(),document.getElementById("adminPassword").value);
-  if(result.user.uid!==ADMIN_UID){await signOut(auth);loginMessage.textContent="Admin Access नहीं है.";}
-  else loginMessage.textContent="Login Successful!";
- }catch(err){loginMessage.textContent="Login failed: "+err.message;}
+  const result=await signInWithEmailAndPassword(
+   auth,
+   document.getElementById("adminEmail").value.trim(),
+   document.getElementById("adminPassword").value
+  );
+
+  if(result.user.uid!==ADMIN_UID){
+   await signOut(auth);
+   document.getElementById("loginMessage").textContent="Admin Access नहीं है.";
+  }else{
+   document.getElementById("loginMessage").textContent="Login Successful!";
+  }
+ }catch(err){
+  document.getElementById("loginMessage").textContent="Login failed: "+err.message;
+ }
 });
 
 onAuthStateChanged(auth,user=>{
  const admin=!!user&&user.uid===ADMIN_UID;
+
  document.getElementById("loginBox").classList.toggle("hidden",admin);
  document.getElementById("dashboard").classList.toggle("hidden",!admin);
  document.getElementById("registrationForm").classList.toggle("hidden",!user||admin);
  document.getElementById("regLogout").classList.toggle("hidden",!user||admin);
- document.getElementById("registrationGoogleStatus").textContent=user&&!admin?"Logged in: "+user.email:"Google Login आवश्यक है.";
+
+ document.getElementById("registrationGoogleStatus").textContent=
+  user&&!admin?"Logged in: "+user.email:"Google Login आवश्यक है.";
+
  document.getElementById("regEmail").value=user&&!admin?user.email||"":"";
- document.getElementById("playerLoginStatus").textContent=user&&!admin?"Logged in: "+user.email:admin?"Admin Account से Login है.":"Login नहीं किया गया है.";
+
+ document.getElementById("playerLoginStatus").textContent=
+  user&&!admin?"Logged in: "+user.email:admin?"Admin Account से Login है.":"Login नहीं किया गया है.";
+
  document.getElementById("playerLogoutButton").classList.toggle("hidden",!user||admin);
- if(admin){loadSchedule();loadPlayers();}
- else{document.getElementById("playersTable").innerHTML="<tr><td colspan='15'>Admin Login करें.</td></tr>";loadMyRegistrations();}
+
+ if(admin){
+  loadSchedule();
+  loadPlayers();
+ }else{
+  document.getElementById("playersTable").innerHTML="<tr><td colspan='15'>Admin Login करें.</td></tr>";
+  loadMyRegistrations();
+ }
 });
 
 window.loadMyRegistrations=async function(){
  const box=document.getElementById("myRegistrations");
- if(!auth.currentUser||isAdmin()){box.innerHTML="";return;}
+
+ if(!auth.currentUser||isAdmin()){
+  box.innerHTML="";
+  return;
+ }
+
  box.innerHTML="<p>आपकी Registration लोड हो रही है...</p>";
+
  try{
   const snap=await getDocs(query(collection(db,"players"),where("authUid","==",auth.currentUser.uid)));
-  if(snap.empty){box.innerHTML="<p>इस Gmail से कोई Registration नहीं मिला।</p>";return;}
+
+  if(snap.empty){
+   box.innerHTML="<p>इस Gmail से कोई Registration नहीं मिला।</p>";
+   return;
+  }
+
   box.innerHTML="<h3>आपकी Registrations</h3>"+(await Promise.all(snap.docs.map(async d=>{
    const p=d.data();
    let roomText="<p class='notice'>Payment Pending है। Payment Confirm होने के बाद Room Details दिखाई देंगी।</p>";
+
    if(p.paymentStatus==="Paid"){
     const room=await getDoc(doc(db,"players",d.id,"private","room"));
+
     roomText=room.exists()
      ?"<div class='status'><h3>🎮 Tournament Room Details</h3><p>Room ID: <b>"+safe(room.data().roomId)+"</b></p><p>Room Password: <b>"+safe(room.data().roomPassword)+"</b></p></div>"
      :"<p class='notice'>Payment Paid है। Admin ने अभी Room Details नहीं डाली हैं।</p>";
    }
+
    return "<div class='card'><h3>"+safe(p.name)+"</h3><p>Gmail: "+safe(p.email)+"</p><p>UID: "+safe(p.uid)+"</p><p>Mode: "+safe(p.mode)+" | Type: "+safe(p.type)+"</p><p>Payment: <b>"+safe(p.paymentStatus)+"</b></p>"+roomText+"</div>";
   }))).join("");
- }catch(err){box.innerHTML="Error: "+safe(err.message);}
+
+ }catch(err){
+  box.innerHTML="Error: "+safe(err.message);
+ }
 };
 
 window.loadPublicLeaderboard=async function(){
  const message=document.getElementById("publicBoardMessage");
+
  try{
   const snap=await getDocs(collection(db,"leaderboard"));
   const rows=snap.docs.map(d=>d.data());
+
   function render(type,key,target){
    const list=rows.filter(p=>p.type===type).sort((a,b)=>(Number(b[key])||0)-(Number(a[key])||0));
-   document.getElementById(target).innerHTML=list.length?list.map((p,i)=>"<tr><td>"+(i+1)+"</td><td>"+safe(p.name)+"</td><td>"+(Number(p[key])||0)+"</td></tr>").join(""):"<tr><td colspan='3'>अभी कोई Score उपलब्ध नहीं है।</td></tr>";
+
+   document.getElementById(target).innerHTML=list.length
+    ?list.map((p,i)=>"<tr><td>"+(i+1)+"</td><td>"+safe(p.name)+"</td><td>"+(Number(p[key])||0)+"</td></tr>").join("")
+    :"<tr><td colspan='3'>अभी कोई Score उपलब्ध नहीं है।</td></tr>";
   }
-  render("BR","kills","publicBrBoard");render("CS","booyah","publicCsBoard");
+
+  render("BR","kills","publicBrBoard");
+  render("CS","booyah","publicCsBoard");
   message.textContent="Leaderboard Updated!";
- }catch(e){message.textContent="Leaderboard Error: "+e.message;}
+
+ }catch(e){
+  message.textContent="Leaderboard Error: "+e.message;
+ }
 };
 
 window.updatePlayer=async function(id){
  if(!isAdmin())return;
+
  const kills=Math.max(0,Number(document.getElementById("kills-"+id).value)||0);
  const booyah=Math.max(0,Number(document.getElementById("booyah-"+id).value)||0);
  const paymentStatus=document.getElementById("payment-"+id).value;
@@ -474,60 +629,115 @@ window.updatePlayer=async function(id){
  const prizeStatus=document.getElementById("prizestatus-"+id).value;
  const roomId=document.getElementById("roomid-"+id).value.trim();
  const roomPassword=document.getElementById("roompass-"+id).value.trim();
+
  try{
   await updateDoc(doc(db,"players",id),{kills,booyah,paymentStatus,prizeEarned,prizeStatus});
+
   const roomRef=doc(db,"players",id,"private","room");
+
   if(roomId&&roomPassword){
    await setDoc(roomRef,{roomId,roomPassword,updatedAt:serverTimestamp()});
   }else{
    await deleteDoc(roomRef).catch(()=>{});
   }
-  await setDoc(doc(db,"leaderboard",id),{name:players.find(p=>p.id===id)?.name||"",type:players.find(p=>p.id===id)?.type||"",kills,booyah});
-  alert("Player Record Updated!");loadPlayers();
- }catch(e){alert("Update Error: "+e.message);}
+
+  const player=players.find(p=>p.id===id);
+
+  await setDoc(doc(db,"leaderboard",id),{
+   name:player?.name||"",
+   type:player?.type||"",
+   kills,booyah
+  });
+
+  alert("Player Record Updated!");
+  loadPlayers();
+
+ }catch(e){
+  alert("Update Error: "+e.message);
+ }
 };
 
 window.deletePlayer=async function(id){
  if(!isAdmin())return;
+
  if(!confirm("क्या आप इस Registration को हमेशा के लिए Delete करना चाहते हैं?"))return;
+
  try{
   await deleteDoc(doc(db,"players",id,"private","room")).catch(()=>{});
   await deleteDoc(doc(db,"players",id));
   await deleteDoc(doc(db,"leaderboard",id));
-  alert("Registration और Leaderboard Record Delete हो गया.");loadPlayers();
- }catch(e){alert("Delete Error: "+e.message);}
+
+  alert("Registration और Leaderboard Record Delete हो गया.");
+  loadPlayers();
+
+ }catch(e){
+  alert("Delete Error: "+e.message);
+ }
 };
 
 async function loadPlayers(){
  if(!isAdmin())return;
+
  const tbody=document.getElementById("playersTable");
  tbody.innerHTML="<tr><td colspan='15'>Loading...</td></tr>";
+
  try{
   const snap=await getDocs(collection(db,"players"));
   players=snap.docs.map(d=>({id:d.id,...d.data()}));
-  const total=players.filter(p=>p.paymentStatus==="Paid").reduce((s,p)=>s+(Number(p.entryFee)||0),0);
-  const prize=players.filter(p=>p.prizeStatus==="Paid").reduce((s,p)=>s+(Number(p.prizeEarned)||0),0);
+
+  const total=players.filter(p=>p.paymentStatus==="Paid")
+   .reduce((s,p)=>s+(Number(p.entryFee)||0),0);
+
+  const prize=players.filter(p=>p.prizeStatus==="Paid")
+   .reduce((s,p)=>s+(Number(p.prizeEarned)||0),0);
+
   document.getElementById("totalRecords").textContent=players.length;
   document.getElementById("totalCollection").textContent="₹"+total;
   document.getElementById("totalPrize").textContent="₹"+prize;
-  if(!players.length){tbody.innerHTML="<tr><td colspan='15'>No registrations yet.</td></tr>";return;}
+
+  if(!players.length){
+   tbody.innerHTML="<tr><td colspan='15'>No registrations yet.</td></tr>";
+   return;
+  }
+
   tbody.innerHTML=players.map(p=>`
    <tr>
     <td>${safe(p.name)}<br><small>${safe(p.members||"")}</small></td>
-    <td>${safe(p.email||"Admin Added")}</td><td>${safe(p.ign)}</td><td>${safe(p.uid)}</td>
-    <td>${safe(p.mode)}</td><td>${safe(p.type)}</td>
+    <td>${safe(p.email||"Admin Added")}</td>
+    <td>${safe(p.ign)}</td>
+    <td>${safe(p.uid)}</td>
+    <td>${safe(p.mode)}</td>
+    <td>${safe(p.type)}</td>
     <td><input type="number" min="0" id="kills-${p.id}" value="${Number(p.kills)||0}"></td>
     <td><input type="number" min="0" id="booyah-${p.id}" value="${Number(p.booyah)||0}"></td>
     <td>₹${Number(p.entryFee)||0}</td>
-    <td><select id="payment-${p.id}"><option ${p.paymentStatus==="Pending"?"selected":""}>Pending</option><option ${p.paymentStatus==="Paid"?"selected":""}>Paid</option></select></td>
+    <td>
+     <select id="payment-${p.id}">
+      <option ${p.paymentStatus==="Pending"?"selected":""}>Pending</option>
+      <option ${p.paymentStatus==="Paid"?"selected":""}>Paid</option>
+     </select>
+    </td>
     <td><input type="number" min="0" id="prize-${p.id}" value="${Number(p.prizeEarned)||0}"></td>
-    <td><select id="prizestatus-${p.id}"><option ${p.prizeStatus==="Pending"?"selected":""}>Pending</option><option ${p.prizeStatus==="Paid"?"selected":""}>Paid</option></select></td>
+    <td>
+     <select id="prizestatus-${p.id}">
+      <option ${p.prizeStatus==="Pending"?"selected":""}>Pending</option>
+      <option ${p.prizeStatus==="Paid"?"selected":""}>Paid</option>
+     </select>
+    </td>
     <td><input id="roomid-${p.id}" placeholder="Room ID"></td>
     <td><input id="roompass-${p.id}" placeholder="Room Password"></td>
-    <td><button class="btn" onclick="updatePlayer('${p.id}')">Save</button><button class="btn red" onclick="deletePlayer('${p.id}')">Delete</button></td>
-   </tr>`).join("");
- }catch(e){tbody.innerHTML="<tr><td colspan='15'>Error: "+safe(e.message)+"</td></tr>";}
+    <td>
+     <button class="btn" onclick="updatePlayer('${p.id}')">Save</button>
+     <button class="btn red" onclick="deletePlayer('${p.id}')">Delete</button>
+    </td>
+   </tr>
+  `).join("");
+
+ }catch(e){
+  tbody.innerHTML="<tr><td colspan='15'>Error: "+safe(e.message)+"</td></tr>";
+ }
 }
+
 loadSchedule();
 setInterval(updateScheduleView,1000);
 </script>
