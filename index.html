@@ -4,247 +4,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>REVOLUTION ESPORTS | Free Fire Tournaments</title>
-<meta name="description" content="REVOLUTION ESPORTS - Play, Compete and Win. Join Free Fire paid tournaments.">
-
+<title>REVOLUTION ESPORTS</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  background:#090909;color:white;
-  font-family:Arial,sans-serif;
-}
-header{
-  background:#111;padding:20px;
-  text-align:center;border-bottom:2px solid #ed2020;
-}
-header h1{
-  color:#ff3030;font-size:30px;
-  letter-spacing:2px;
-}
+body{background:#090909;color:white;font-family:Arial,sans-serif}
+header{background:#111;padding:20px;text-align:center;border-bottom:2px solid #ed2020}
+header h1{color:#ff3030;font-size:30px;letter-spacing:2px}
 header p{color:#ccc;margin-top:7px;letter-spacing:3px}
-nav{
-  display:flex;justify-content:center;
-  flex-wrap:wrap;gap:22px;padding:17px;
-  background:#171717;position:sticky;top:0;z-index:10;
-}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;padding:17px;background:#171717;position:sticky;top:0;z-index:10}
 nav a{color:white;text-decoration:none;font-weight:bold;font-size:13px}
 nav a:hover{color:#ff3030}
-.hero{
-  min-height:440px;padding:100px 20px;
-  text-align:center;
-  background:radial-gradient(circle at center,#4b1111,#111 55%,#080808);
-}
-.hero h2{font-size:clamp(35px,7vw,65px);color:white}
+.hero{min-height:400px;padding:90px 20px;text-align:center;background:radial-gradient(circle at center,#4b1111,#111 55%,#080808)}
+.hero h2{font-size:clamp(35px,7vw,65px)}
 .hero h2 span{color:#ff3030}
 .hero p{color:#ddd;margin:17px 0;font-size:17px}
-.btn{
-  display:inline-block;padding:14px 24px;
-  background:#e52222;color:white;
-  text-decoration:none;border-radius:5px;
-  font-weight:bold;margin:8px;border:0;cursor:pointer;
-}
+.btn{display:inline-block;padding:13px 22px;background:#e52222;color:white;text-decoration:none;border-radius:5px;font-weight:bold;margin:7px;border:0;cursor:pointer}
 .btn:hover{background:#a90000}
 .whatsapp{background:#168c50}
-section{max-width:1100px;margin:auto;padding:65px 20px}
-.section-title{
-  text-align:center;font-size:30px;
-  color:#ff3030;margin-bottom:30px;
-}
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-}
-.card{
-  background:#171717;border:1px solid #383838;
-  border-radius:10px;padding:28px 20px;
-  text-align:center;transition:.3s;
-}
-.card:hover{transform:translateY(-5px);border-color:#ed2525}
+section{max-width:1100px;margin:auto;padding:55px 20px}
+.section-title{text-align:center;font-size:29px;color:#ff3030;margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:#171717;border:1px solid #383838;border-radius:10px;padding:25px 18px;text-align:center}
 .card h3{color:#ff3838;margin-bottom:12px}
 .card p{color:#ccc;line-height:1.6}
-form{
-  max-width:520px;margin:auto;
-  background:#171717;padding:28px;
-  border:1px solid #444;border-radius:10px;
-}
-input,select{
-  display:block;width:100%;padding:15px;
-  margin:12px 0;border-radius:5px;
-  border:1px solid #444;background:#222;color:white;
-  font-size:15px;
-}
-button{
-  width:100%;padding:16px;background:#e52222;
-  color:white;border:0;border-radius:5px;
-  font-weight:bold;font-size:15px;cursor:pointer;
-}
+form,.panel{max-width:700px;margin:20px auto;background:#171717;padding:25px;border:1px solid #444;border-radius:10px}
+input,select{display:block;width:100%;padding:13px;margin:10px 0;border-radius:5px;border:1px solid #444;background:#222;color:white;font-size:15px}
+button{padding:13px;background:#e52222;color:white;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
 button:hover{background:#a90000}
-.notice{
-  max-width:650px;margin:22px auto;
-  background:#251414;padding:18px;
-  border-left:4px solid #ed2525;
-  color:#ddd;line-height:1.7;
-}
+button:disabled{opacity:.5;cursor:not-allowed}
+.notice{max-width:650px;margin:20px auto;background:#251414;padding:18px;border-left:4px solid #ed2525;color:#ddd;line-height:1.7}
 .social{text-align:center}
-footer{
-  background:#151515;text-align:center;
-  padding:30px;color:#aaa;
-  border-top:2px solid #ed2020;
-}
+footer{background:#151515;text-align:center;padding:30px;color:#aaa;border-top:2px solid #ed2020}
 footer strong{color:#ff3030}
+.hidden{display:none!important}
+#dashboard{max-width:1200px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0}
+.stat{background:#171717;border:1px solid #444;border-radius:8px;padding:18px;text-align:center}
+.stat small{color:#bbb}
+.stat h2{color:#ff3838;margin-top:9px}
+.table-wrap{overflow-x:auto;margin-top:20px}
+table{width:100%;border-collapse:collapse;min-width:850px;background:#171717}
+th,td{border:1px solid #444;padding:9px;text-align:left}
+th{background:#292020;color:#ff5555}
+td input,td select{min-width:90px;margin:2px;padding:8px}
+.actions{display:flex;gap:5px}
+.small-btn{padding:8px;font-size:12px}
+.status{color:#ff7777;text-align:center;margin:12px 0}
+#loginBox{max-width:450px}
+#dashboard h3{color:#ff3838;margin:15px 0}
 @media(max-width:600px){
-  header h1{font-size:23px}
-  nav{gap:15px}
-  nav a{font-size:12px}
-  .hero{padding:75px 15px}
-  section{padding:45px 15px}
+ header h1{font-size:23px}
+ nav{gap:12px}
+ nav a{font-size:11px}
+ .hero{padding:65px 15px}
+ section{padding:40px 15px}
+ form,.panel{padding:18px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>⚡ REVOLUTION ESPORTS ⚡</h1>
-  <p>PLAY • COMPETE • WIN</p>
+<h1>⚡ REVOLUTION ESPORTS ⚡</h1>
+<p>PLAY • COMPETE • WIN</p>
 </header>
 
 <nav>
-  <a href="#home">HOME</a>
-  <a href="#tournaments">TOURNAMENTS</a>
-  <a href="#live">LIVE MATCHES</a>
-  <a href="#register">REGISTER</a>
-  <a href="#contact">CONTACT</a>
+<a href="#home">HOME</a>
+<a href="#tournaments">TOURNAMENTS</a>
+<a href="#live">LIVE MATCHES</a>
+<a href="#register">REGISTER</a>
+<a href="#contact">CONTACT</a>
+<a href="#admin" onclick="showAdmin()">ADMIN LOGIN</a>
 </nav>
 
 <div class="hero" id="home">
-  <h2>WELCOME TO <span>REVOLUTION</span></h2>
-  <p>INDIA'S GAMING TOURNAMENT PLATFORM</p>
-  <p>YOUR GAME. YOUR SKILL. YOUR VICTORY.</p>
-  <a class="btn" href="#register">REGISTER NOW</a>
-  <a class="btn whatsapp" target="_blank"
-  href="https://whatsapp.com/channel/0029VbEkZmKJUM2byUfYCK2z">
-  JOIN WHATSAPP CHANNEL</a>
+<h2>WELCOME TO <span>REVOLUTION</span></h2>
+<p>INDIA'S GAMING TOURNAMENT PLATFORM</p>
+<p>YOUR GAME. YOUR SKILL. YOUR VICTORY.</p>
+<a class="btn" href="#register">REGISTER NOW</a>
+<a class="btn whatsapp" target="_blank" href="https://whatsapp.com/channel/0029VbEkZmKJUM2byUfYCK2z">JOIN WHATSAPP CHANNEL</a>
 </div>
 
 <section id="tournaments">
-  <h2 class="section-title">🏆 OUR PAID TOURNAMENTS</h2>
-  <div class="cards">
-    <div class="card"><h3>LONE WOLF</h3><p>Paid Entry Tournament</p></div>
-    <div class="card"><h3>1V1</h3><p>Paid Entry Tournament</p></div>
-    <div class="card"><h3>2V2</h3><p>Paid Entry Tournament</p></div>
-    <div class="card"><h3>BR</h3><p>Paid Entry Tournament</p></div>
-    <div class="card"><h3>CS</h3><p>Paid Entry Tournament</p></div>
-    <div class="card"><h3>SOLO</h3><p>Paid Entry Tournament</p></div>
-    <div class="card"><h3>SQUAD</h3><p>Paid Entry Tournament</p></div>
-  </div>
+<h2 class="section-title">🏆 OUR PAID TOURNAMENTS</h2>
+<div class="cards">
+<div class="card"><h3>LONE WOLF</h3><p>Paid Entry Tournament</p></div>
+<div class="card"><h3>1V1</h3><p>Paid Entry Tournament</p></div>
+<div class="card"><h3>2V2</h3><p>Paid Entry Tournament</p></div>
+<div class="card"><h3>BR</h3><p>Paid Entry Tournament</p></div>
+<div class="card"><h3>CS</h3><p>Paid Entry Tournament</p></div>
+<div class="card"><h3>SOLO</h3><p>Paid Entry Tournament</p></div>
+<div class="card"><h3>SQUAD</h3><p>Paid Entry Tournament</p></div>
+</div>
 </section>
 
 <section id="live">
-  <h2 class="section-title">🔴 LIVE MATCHES</h2>
-  <div class="card">
-    <h3>UPCOMING TOURNAMENTS</h3>
-    <p>New tournament details will be announced soon.</p>
-    <p>Follow our official social media channels for updates.</p>
-    <a class="btn" target="_blank"
-    href="https://www.instagram.com/revolution.esports.6/">
-    FOLLOW INSTAGRAM</a>
-  </div>
+<h2 class="section-title">🔴 LIVE MATCHES</h2>
+<div class="card">
+<h3>UPCOMING TOURNAMENTS</h3>
+<p>New tournament details will be announced soon.</p>
+<a class="btn" target="_blank" href="https://www.instagram.com/revolution.esports.6/">FOLLOW INSTAGRAM</a>
+</div>
 </section>
 
 <section id="register">
-  <h2 class="section-title">🎮 PLAYER REGISTRATION</h2>
-
-  <form id="registrationForm">
-    <input id="playerName" type="text"
-    placeholder="Player Name" required>
-
-    <input id="gameUID" type="text"
-    placeholder="Free Fire UID" required>
-
-    <input id="phone" type="tel"
-    placeholder="WhatsApp Number" required>
-
-    <select id="mode" required>
-      <option value="">Select Match Mode</option>
-      <option>LONE WOLF</option>
-      <option>1V1</option>
-      <option>2V2</option>
-      <option>BR</option>
-      <option>CS</option>
-      <option>SOLO</option>
-      <option>SQUAD</option>
-    </select>
-
-    <button type="submit">COPY REGISTRATION DETAILS</button>
-  </form>
-
-  <div class="notice">
-    <strong>IMPORTANT:</strong><br>
-    All tournaments are Paid Entry.
-    Payment options will be announced later.
-    After copying your registration details,
-    open Instagram DM and send your details to our official account.
-  </div>
-</section>
-
-<section id="contact">
-  <h2 class="section-title">CONTACT US</h2>
-  <div class="card social">
-    <h3>REVOLUTION ESPORTS</h3>
-    <p>Follow our official social media channels.</p>
-
-    <a class="btn" target="_blank"
-    href="https://www.instagram.com/revolution.esports.6/">
-    INSTAGRAM DM</a>
-
-    <a class="btn whatsapp" target="_blank"
-    href="https://whatsapp.com/channel/0029VbEkZmKJUM2byUfYCK2z">
-    WHATSAPP CHANNEL</a>
-  </div>
-</section>
-
-<footer>
-  <p>© 2026 <strong>REVOLUTION ESPORTS</strong></p>
-  <p>PLAY FAIR • COMPETE HARD • WIN BIG</p>
-</footer>
-
-<script>
-document.getElementById("registrationForm")
-.addEventListener("submit", async function(e){
-  e.preventDefault();
-
-  const name=document.getElementById("playerName").value.trim();
-  const uid=document.getElementById("gameUID").value.trim();
-  const phone=document.getElementById("phone").value.trim();
-  const mode=document.getElementById("mode").value;
-
-  const message =
-`REVOLUTION ESPORTS - PAID TOURNAMENT REGISTRATION
-
-Player Name: ${name}
-Free Fire UID: ${uid}
-WhatsApp Number: ${phone}
-Match Mode: ${mode}
-Tournament: PAID ENTRY
-Payment: To be completed separately`;
-
-  try{
-    await navigator.clipboard.writeText(message);
-    alert("Registration details copied! Paste them in Instagram DM.");
-  }catch(error){
-    window.prompt("Copy your registration details:",message);
-  }
-
-  window.open(
-    "https://www.instagram.com/revolution.esports.6/",
-    "_blank"
-  );
-});
-</script>
-
-</body>
-</html>
-```
+<h2 class="section-title">🎮 PLAYER REGISTRATION</h2>
+<form id="registrationForm">
+<input id="playerName" type="text" placeholder="Player Name" required>
+<input id="gameUID" type="text" placeholder="Free Fire UID" required>
+<input id="phone" type="tel" placeholder="WhatsApp Number" required>
+<select id="mode" required>
+<option value="">Select Match Mode</option>
+<option>LONE WOLF</option><option>1V1</option><option>2V2</option>
+<option>BR</option><option>CS</option><option>SOLO</option><option>SQUAD</option>
+</select>
+<button type="submit">COPY REGISTRATION DETAILS</button>
+</form>
+<div class="notice">
+<strong>IMPORTANT:</strong><br>
+All tournaments are Paid Entry. Payment options will be announced later.
+After copying your
