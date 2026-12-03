@@ -18,18 +18,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .page{display:none;max-width:1050px;margin:24px auto;padding:12px}
 .page.active{display:block}
 .card{background:white;border:1px solid #dbeafe;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 5px 20px #64748b18}
-h2{color:#4f46e5;margin-top:0}h3{color:#2563eb}
+h2{color:#4f46e5;margin-top:0}
+h3{color:#2563eb}
 p{line-height:1.6}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .price{font-size:27px;color:#7c3aed;font-weight:bold}
 label{display:block;margin:13px 0 6px;font-weight:bold}
 input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;background:white;font-size:15px}
 textarea{resize:vertical}
-.green{background:#16a34a}.purple{background:#7c3aed}.red{background:#dc2626}
+.green{background:#16a34a}
+.purple{background:#7c3aed}
+.red{background:#dc2626}
 .small{font-size:13px;color:#64748b}
 .hidden{display:none!important}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:1100px}
+table{width:100%;border-collapse:collapse;min-width:1300px}
 th,td{border:1px solid #dbeafe;padding:9px;text-align:center}
 th{background:#e0e7ff;color:#3730a3}
 footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-top:30px}
@@ -37,8 +40,11 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
 .language select{max-width:210px}
 .notice,.status{background:#eff6ff;border-left:4px solid #3b82f6;padding:12px;border-radius:8px}
 .status{text-align:center;font-weight:bold}
-.countdown{font-size:clamp(24px,5vw,38px);font-weight:bold;color:#7c3aed;text-align:center;margin:15px 0}
-@media(max-width:600px){.logo{width:100px;height:100px}nav button{padding:9px 11px;font-size:13px}.card{padding:16px}}
+@media(max-width:600px){
+ .logo{width:100px;height:100px}
+ nav button{padding:9px 11px;font-size:13px}
+ .card{padding:16px}
+}
 </style>
 </head>
 <body>
@@ -46,23 +52,36 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
 <header>
  <div class="header-content">
   <img class="logo" src="profile.jpeg" alt="Revolution Esports Logo">
-  <div><h1>REVOLUTION ESPORTS</h1><p>TRUSTED TOURNAMENT — आपका अपना Tournament</p></div>
+  <div>
+   <h1>REVOLUTION ESPORTS</h1>
+   <p>TRUSTED TOURNAMENT — आपका अपना Tournament</p>
+  </div>
  </div>
 </header>
 
 <div class="language">
  <select id="languageSelect" onchange="changeLanguage(this.value)">
   <option value="">Select Language</option>
-  <option value="en">English</option><option value="hi">Hindi</option>
-  <option value="as">Assamese</option><option value="bn">Bengali</option>
-  <option value="gu">Gujarati</option><option value="kn">Kannada</option>
-  <option value="ml">Malayalam</option><option value="mr">Marathi</option>
-  <option value="ne">Nepali</option><option value="or">Odia</option>
-  <option value="pa">Punjabi</option><option value="ta">Tamil</option>
-  <option value="te">Telugu</option><option value="ur">Urdu</option>
-  <option value="sa">Sanskrit</option><option value="sd">Sindhi</option>
-  <option value="kok">Konkani</option><option value="mai">Maithili</option>
-  <option value="mni">Manipuri</option><option value="sat">Santali</option>
+  <option value="en">English</option>
+  <option value="hi">Hindi</option>
+  <option value="as">Assamese</option>
+  <option value="bn">Bengali</option>
+  <option value="gu">Gujarati</option>
+  <option value="kn">Kannada</option>
+  <option value="ml">Malayalam</option>
+  <option value="mr">Marathi</option>
+  <option value="ne">Nepali</option>
+  <option value="or">Odia</option>
+  <option value="pa">Punjabi</option>
+  <option value="ta">Tamil</option>
+  <option value="te">Telugu</option>
+  <option value="ur">Urdu</option>
+  <option value="sa">Sanskrit</option>
+  <option value="sd">Sindhi</option>
+  <option value="kok">Konkani</option>
+  <option value="mai">Maithili</option>
+  <option value="mni">Manipuri</option>
+  <option value="sat">Santali</option>
  </select>
 </div>
 
@@ -73,8 +92,6 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
  <button onclick="showPage('updates')">Live Updates</button>
  <button onclick="showPage('registration')">Registration</button>
  <button onclick="showPage('contact')">Contact</button>
- <button onclick="showPage('player')">Player Login</button>
- <button onclick="showPage('admin')">Admin Login</button>
 </nav>
 
 <main>
@@ -88,12 +105,12 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
   <button class="btn" onclick="showPage('tournaments')">View Tournaments</button>
   <button class="btn purple" onclick="showPage('registration')">Register Now</button>
  </div>
+
  <div class="card">
-  <h2>⏰ UPCOMING TOURNAMENT</h2>
+  <h2>📅 UPCOMING TOURNAMENT</h2>
   <div id="publicSchedule" class="status">Schedule लोड हो रहा है...</div>
-  <div id="countdown" class="countdown">Loading...</div>
-  <p class="small" style="text-align:center">Indian Standard Time (IST)</p>
  </div>
+
  <div class="grid">
   <div class="card"><h3>🏆 Fair Competition</h3><p>सभी खिलाड़ियों के लिए निष्पक्ष मुकाबला।</p></div>
   <div class="card"><h3>🎮 Multiple Modes</h3><p>Lone Wolf, 1v1, BR Duo और Squad।</p></div>
@@ -105,13 +122,30 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
  <div class="card">
   <h2>🏆 TOURNAMENT MODES</h2>
   <div class="grid">
-   <div class="card"><h3>Lone Wolf</h3><div class="price">₹10</div><p>Entry Fee</p><button class="btn" onclick="selectMode('Lone Wolf')">Register</button></div>
-   <div class="card"><h3>1v1</h3><div class="price">₹10</div><p>Per Player</p><button class="btn" onclick="selectMode('1v1')">Register</button></div>
-   <div class="card"><h3>BR Duo</h3><div class="price">₹20</div><p>Per Team</p><button class="btn" onclick="selectMode('BR Duo')">Register</button></div>
-   <div class="card"><h3>Squad</h3><div class="price">₹40</div><p>Per Team</p><button class="btn" onclick="selectMode('Squad')">Register</button></div>
+   <div class="card">
+    <h3>Lone Wolf</h3><div class="price">₹10</div>
+    <p>Entry Fee</p>
+    <button class="btn" onclick="selectMode('Lone Wolf')">Register</button>
+   </div>
+   <div class="card">
+    <h3>1v1</h3><div class="price">₹10</div>
+    <p>Per Player</p>
+    <button class="btn" onclick="selectMode('1v1')">Register</button>
+   </div>
+   <div class="card">
+    <h3>BR Duo</h3><div class="price">₹20</div>
+    <p>Per Team</p>
+    <button class="btn" onclick="selectMode('BR Duo')">Register</button>
+   </div>
+   <div class="card">
+    <h3>Squad</h3><div class="price">₹40</div>
+    <p>Per Team</p>
+    <button class="btn" onclick="selectMode('Squad')">Register</button>
+   </div>
   </div>
   <p class="notice">Prize Pool खिलाड़ियों की भागीदारी और जमा Entry Fees के अनुसार Tournament के बाद घोषित किया जाएगा।</p>
  </div>
+
  <div class="card">
   <h2>📜 TOURNAMENT RULES</h2>
   <ul>
@@ -136,11 +170,25 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
   <button class="btn" onclick="loadPublicLeaderboard()">Refresh Leaderboard</button>
   <p id="publicBoardMessage" class="small"></p>
  </div>
- <div class="card"><h2>🏆 BR LEADERBOARD — KILLS</h2>
-  <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Player / Team</th><th>Kills</th></tr></thead><tbody id="publicBrBoard"></tbody></table></div>
+
+ <div class="card">
+  <h2>🏆 BR LEADERBOARD — KILLS</h2>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Rank</th><th>Player / Team</th><th>Kills</th></tr></thead>
+    <tbody id="publicBrBoard"></tbody>
+   </table>
+  </div>
  </div>
- <div class="card"><h2>🏆 CS LEADERBOARD — BOOYAH</h2>
-  <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Player / Team</th><th>Booyah</th></tr></thead><tbody id="publicCsBoard"></tbody></table></div>
+
+ <div class="card">
+  <h2>🏆 CS LEADERBOARD — BOOYAH</h2>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Rank</th><th>Player / Team</th><th>Booyah</th></tr></thead>
+    <tbody id="publicCsBoard"></tbody>
+   </table>
+  </div>
  </div>
 </section>
 
@@ -155,16 +203,29 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
 <section class="page" id="registration">
  <div class="card">
   <h2>📝 TOURNAMENT REGISTRATION</h2>
-  <p>पहले अपने Google Account से Login करें। उसी Gmail से आपकी Registration जुड़ेगी।</p>
-  <div id="registrationGoogleStatus" class="status">Google Login आवश्यक है।</div>
-  <button class="btn" onclick="playerGoogleLogin()">Continue with Google</button>
-  <button class="btn red hidden" id="regLogout" onclick="playerLogout()">Logout</button>
-  <form id="registrationForm" class="hidden">
-   <label>Verified Gmail</label><input id="regEmail" readonly>
-   <label>Player / Team Name</label><input id="regName" required maxlength="50">
-   <label>Free Fire In-Game Name (IGN)</label><input id="regIGN" required maxlength="50">
-   <label>Free Fire UID</label><input id="regUid" required inputmode="numeric" maxlength="20" pattern="[0-9]{5,20}">
-   <label>Match Type</label><select id="regMatch"><option value="BR">BR</option><option value="CS">CS</option></select>
+  <p>नीचे अपनी सही जानकारी भरें। Registration के बाद आपकी जानकारी Copy होगी और Instagram खुलेगा।</p>
+
+  <div id="registrationStatus" class="status">Registration Schedule लोड हो रहा है...</div>
+
+  <form id="registrationForm">
+   <label>Player / Team Name</label>
+   <input id="regName" required maxlength="50">
+
+   <label>Instagram Username</label>
+   <input id="regInstagram" required maxlength="50" placeholder="@yourusername">
+
+   <label>Free Fire In-Game Name (IGN)</label>
+   <input id="regIGN" required maxlength="50">
+
+   <label>Free Fire UID</label>
+   <input id="regUid" required inputmode="numeric" maxlength="20" pattern="[0-9]{5,20}">
+
+   <label>Match Type</label>
+   <select id="regMatch">
+    <option value="BR">BR</option>
+    <option value="CS">CS</option>
+   </select>
+
    <label>Match Mode</label>
    <select id="regMode">
     <option value="Lone Wolf">Lone Wolf — ₹10</option>
@@ -172,12 +233,16 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
     <option value="BR Duo">BR Duo — ₹20 / Team</option>
     <option value="Squad">Squad — ₹40 / Team</option>
    </select>
+
    <label>Team Members / Partner Names and UID</label>
-   <textarea id="regMembers" rows="3" maxlength="500"></textarea>
+   <textarea id="regMembers" rows="3" maxlength="500" placeholder="Team members names and UID"></textarea>
+
    <button class="btn" id="registerButton" type="submit">Submit Registration</button>
   </form>
-  <p id="registrationMessage"></p>
-  <p class="small">Payment Admin द्वारा जाँचा जाएगा। Payment Confirm होने के बाद Player Login में Room Details मिलेंगी।</p>
+
+  <div id="registrationMessage"></div>
+
+  <p class="small">Payment Admin द्वारा जाँचा जाएगा। Room ID और Password Admin Instagram DM के माध्यम से भेजेगा।</p>
  </div>
 </section>
 
@@ -190,24 +255,16 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
  </div>
 </section>
 
-<section class="page" id="player">
- <div class="card">
-  <h2>🎮 PLAYER LOGIN</h2>
-  <p>Registration में इस्तेमाल किए गए उसी Google Account से Login करें।</p>
-  <div id="playerLoginStatus" class="status">Login नहीं किया गया है।</div>
-  <button class="btn" onclick="playerGoogleLogin()">Login with Google</button>
-  <button class="btn red hidden" id="playerLogoutButton" onclick="playerLogout()">Logout</button>
-  <div id="myRegistrations"></div>
- </div>
-</section>
-
+<!-- Admin page: direct URL only, no public navigation button -->
 <section class="page" id="admin">
  <div class="card" id="loginBox">
   <h2>🔐 ADMIN LOGIN</h2>
   <p>यह Login केवल Authorized Admin के लिए है।</p>
   <form id="loginForm">
-   <label>Email</label><input type="email" id="adminEmail" required>
-   <label>Password</label><input type="password" id="adminPassword" required>
+   <label>Email</label>
+   <input type="email" id="adminEmail" required>
+   <label>Password</label>
+   <input type="password" id="adminPassword" required>
    <button class="btn" type="submit">Login</button>
   </form>
   <p id="loginMessage"></p>
@@ -222,14 +279,18 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
   <div class="card">
    <h2>📅 TOURNAMENT SCHEDULE SETTINGS</h2>
    <form id="scheduleForm">
-    <label>Tournament Date</label><input type="date" id="scheduleDate" required>
-    <label>Tournament Start Time</label><input type="time" id="scheduleTime" required>
-    <label>Registration Closing Date</label><input type="date" id="closeDate" required>
-    <label>Registration Closing Time</label><input type="time" id="closeTime" required>
+    <label>Tournament Date</label>
+    <input type="date" id="scheduleDate" required>
+    <label>Tournament Start Time</label>
+    <input type="time" id="scheduleTime" required>
+    <label>Registration Closing Date</label>
+    <input type="date" id="closeDate" required>
+    <label>Registration Closing Time</label>
+    <input type="time" id="closeTime" required>
     <button class="btn purple" type="submit">Save Tournament Schedule</button>
     <button class="btn red" type="button" onclick="resetTournamentSchedule()">Reset Tournament Time</button>
    </form>
-   <p class="notice">Reset करने पर सभी Tournament Date और Time हट जाएँगी। Players, Payments और Scores सुरक्षित रहेंगे।</p>
+   <p class="notice">Reset करने पर केवल Tournament Date और Time हटेंगे। Players, Payments और Scores सुरक्षित रहेंगे।</p>
    <p id="scheduleMessage"></p>
   </div>
 
@@ -241,18 +302,37 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
 
   <div class="card">
    <h2>📋 Registrations, Payments & Room Details</h2>
-   <p class="small">Payment Paid करने के बाद उस खिलाड़ी के लिए Room ID और Password सेट करें। Save दबाएँ।</p>
-   <div class="table-wrap"><table>
-    <thead><tr>
-     <th>Name / Team</th><th>Gmail</th><th>Game Name</th><th>UID</th><th>Mode</th><th>Type</th>
-     <th>Kills</th><th>Booyah</th><th>Entry</th><th>Payment</th>
-     <th>Prize Earned</th><th>Prize Status</th><th>Room ID</th><th>Room Password</th><th>Action</th>
-    </tr></thead>
-    <tbody id="playersTable"><tr><td colspan="15">Loading...</td></tr></tbody>
-   </table></div>
+   <p class="small">Payment Paid करने के बाद Room ID और Password सेट करें। Save दबाएँ। Instagram DM के लिए Copy DM बटन इस्तेमाल करें।</p>
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>Name / Team</th>
+       <th>Instagram</th>
+       <th>Game Name</th>
+       <th>UID</th>
+       <th>Mode</th>
+       <th>Type</th>
+       <th>Kills</th>
+       <th>Booyah</th>
+       <th>Entry</th>
+       <th>Payment</th>
+       <th>Prize Earned</th>
+       <th>Prize Status</th>
+       <th>Room ID</th>
+       <th>Room Password</th>
+       <th>Action</th>
+      </tr>
+     </thead>
+     <tbody id="playersTable">
+      <tr><td colspan="15">Loading...</td></tr>
+     </tbody>
+    </table>
+   </div>
   </div>
  </div>
 </section>
+
 </main>
 
 <footer>
@@ -262,21 +342,46 @@ footer{text-align:center;padding:25px;background:#e0e7ff;color:#3730a3;margin-to
 </footer>
 
 <div id="google_translate_element" style="display:none"></div>
+
 <script>
-function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'google_translate_element');}
+function googleTranslateElementInit(){
+ new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'google_translate_element');
+}
 function changeLanguage(lang){
  if(!lang)return;
  const combo=document.querySelector('.goog-te-combo');
- if(combo){combo.value=lang;combo.dispatchEvent(new Event('change'));}
- else alert('Translation is loading. Please try again.');
+ if(combo){
+  combo.value=lang;
+  combo.dispatchEvent(new Event('change'));
+ }else{
+  alert('Translation is loading. Please try again.');
+ }
 }
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,collection,addDoc,getDocs,doc,updateDoc,setDoc,getDoc,deleteDoc,serverTimestamp,query,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ addDoc,
+ getDocs,
+ doc,
+ updateDoc,
+ setDoc,
+ getDoc,
+ deleteDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyAAtJ3liVfniWsUPt2qr78qtkPSvqbZas",
@@ -287,76 +392,108 @@ const firebaseConfig={
  appId:"1:36052745374:web:1c2d4f5ec1d2fdc60fcf8f",
  measurementId:"G-W3WNP8JTH3"
 };
+
 const ADMIN_UID="wW5ZcUvn0sexxdOBMzVczA6aYSe2";
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-const googleProvider=new GoogleAuthProvider();
-googleProvider.setCustomParameters({prompt:"select_account"});
+
 let players=[];
 let schedule=null;
 
+function isAdmin(){
+ return !!auth.currentUser && auth.currentUser.uid===ADMIN_UID;
+}
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function feeForMode(mode){
+ return mode==="BR Duo"?20:mode==="Squad"?40:10;
+}
+
+function dateTimeIST(date,time){
+ return date&&time?new Date(date+"T"+time+":00+05:30"):null;
+}
+
+function displayDate(date,time){
+ if(!date||!time)return "Not set";
+ return dateTimeIST(date,time).toLocaleString("en-IN",{
+  timeZone:"Asia/Kolkata",
+  dateStyle:"medium",
+  timeStyle:"short"
+ });
+}
+
+async function copyText(text){
+ try{
+  await navigator.clipboard.writeText(text);
+  return true;
+ }catch(e){
+  const area=document.createElement("textarea");
+  area.value=text;
+  area.style.position="fixed";
+  area.style.opacity="0";
+  document.body.appendChild(area);
+  area.select();
+  let result=false;
+  try{
+   result=document.execCommand("copy");
+  }catch(err){}
+  area.remove();
+  return result;
+ }
+}
+
 window.showPage=function(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+ const page=document.getElementById(id);
+ if(page)page.classList.add("active");
  window.scrollTo({top:0,behavior:"smooth"});
+
  if(id==="leaderboard")loadPublicLeaderboard();
  if(id==="registration")refreshRegistrationStatus();
- if(id==="player")loadMyRegistrations();
+
+ if(id==="admin"){
+  history.replaceState(null,"",location.pathname+location.search+"#admin");
+  if(isAdmin())loadPlayers();
+ }
 };
+
 window.selectMode=function(mode){
  document.getElementById("regMode").value=mode;
  showPage("registration");
 };
 
-function feeForMode(mode){return mode==="BR Duo"?20:mode==="Squad"?40:10;}
-function dateTimeIST(date,time){return date&&time?new Date(date+"T"+time+":00+05:30"):null;}
-function displayDate(date,time){
- if(!date||!time)return "Not set";
- return dateTimeIST(date,time).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",dateStyle:"medium",timeStyle:"short"});
-}
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function isAdmin(){return auth.currentUser&&auth.currentUser.uid===ADMIN_UID;}
-
-window.playerGoogleLogin=async function(){
- try{await signInWithPopup(auth,googleProvider);}
- catch(e){alert("Google Login Error: "+e.message);}
-};
-window.playerLogout=async function(){await signOut(auth);};
-window.logoutAdmin=async function(){await signOut(auth);};
-
 function updateScheduleView(){
  const box=document.getElementById("publicSchedule");
- const countdown=document.getElementById("countdown");
 
  if(!schedule||!schedule.date||!schedule.time){
   box.textContent="Tournament की तारीख और समय अभी घोषित नहीं हुआ है.";
-  countdown.textContent="Schedule Awaited";
   refreshRegistrationStatus();
   return;
  }
 
- box.innerHTML="<b>Match Start:</b> "+safe(displayDate(schedule.date,schedule.time))+
-  "<br><b>Registration Closes:</b> "+safe(displayDate(schedule.closeDate,schedule.closeTime));
+ box.innerHTML=
+  "<b>Match Start:</b> "+safe(displayDate(schedule.date,schedule.time))+
+  "<br><b>Registration Closes:</b> "+
+  safe(displayDate(schedule.closeDate,schedule.closeTime));
 
- const start=dateTimeIST(schedule.date,schedule.time);
- const diff=start-new Date();
-
- if(diff<=0)countdown.textContent="Tournament Start Time हो चुका है!";
- else{
-  const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000);
-  const m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
-  countdown.textContent=d+"d "+h+"h "+m+"m "+s+"s";
- }
  refreshRegistrationStatus();
 }
 
 function refreshRegistrationStatus(){
- const status=document.getElementById("registrationGoogleStatus");
+ const status=document.getElementById("registrationStatus");
  const button=document.getElementById("registerButton");
- if(!button)return;
+ if(!status||!button)return;
 
  if(!schedule||!schedule.closeDate||!schedule.closeTime){
   status.textContent="Registration Schedule घोषित नहीं हुआ है.";
@@ -368,7 +505,8 @@ function refreshRegistrationStatus(){
   status.textContent="Registration बंद हो चुका है.";
   button.disabled=true;
  }else{
-  status.textContent="Registration Open — Closing: "+displayDate(schedule.closeDate,schedule.closeTime);
+  status.textContent="Registration Open — Closing: "+
+   displayDate(schedule.closeDate,schedule.closeTime);
   button.disabled=false;
  }
 }
@@ -385,8 +523,69 @@ async function loadSchedule(){
 
   updateScheduleView();
  }catch(e){
-  document.getElementById("publicSchedule").textContent="Schedule Error: "+e.message;
+  document.getElementById("publicSchedule").textContent=
+   "Schedule Error: "+e.message;
  }
+}
+
+/* ADMIN LOGIN */
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ try{
+  const result=await signInWithEmailAndPassword(
+   auth,
+   document.getElementById("adminEmail").value.trim(),
+   document.getElementById("adminPassword").value
+  );
+
+  if(result.user.uid!==ADMIN_UID){
+   await signOut(auth);
+   document.getElementById("loginMessage").textContent=
+    "Admin Access नहीं है.";
+  }else{
+   document.getElementById("loginMessage").textContent=
+    "Login Successful!";
+  }
+ }catch(err){
+  document.getElementById("loginMessage").textContent=
+   "Login failed: "+err.message;
+ }
+});
+
+window.logoutAdmin=async function(){
+ await signOut(auth);
+};
+
+/* AUTH STATE */
+onAuthStateChanged(auth,user=>{
+ const admin=!!user&&user.uid===ADMIN_UID;
+
+ document.getElementById("loginBox").classList.toggle("hidden",admin);
+ document.getElementById("dashboard").classList.toggle("hidden",!admin);
+
+ if(admin){
+  if(location.hash==="#admin")showAdminPage();
+  loadSchedule();
+  loadPlayers();
+ }else{
+  document.getElementById("playersTable").innerHTML=
+   "<tr><td colspan='15'>Admin Login करें.</td></tr>";
+
+  if(location.hash==="#admin"){
+   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+   document.getElementById("admin").classList.add("active");
+  }
+ }
+});
+
+function showAdminPage(){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("admin").classList.add("active");
+}
+
+if(location.hash==="#admin"){
+ showAdminPage();
 }
 
 /* SAVE SCHEDULE */
@@ -403,7 +602,8 @@ document.getElementById("scheduleForm").addEventListener("submit",async e=>{
  const close=dateTimeIST(closeDate,closeTime);
 
  if(!start||!close||close>=start){
-  document.getElementById("scheduleMessage").textContent="Registration Closing Time, Tournament Start से पहले रखें.";
+  document.getElementById("scheduleMessage").textContent=
+   "Registration Closing Time, Tournament Start से पहले रखें.";
   return;
  }
 
@@ -414,26 +614,25 @@ document.getElementById("scheduleForm").addEventListener("submit",async e=>{
 
   schedule={date,time,closeDate,closeTime};
   updateScheduleView();
+
   document.getElementById("scheduleMessage").textContent="Schedule Saved!";
  }catch(err){
-  document.getElementById("scheduleMessage").textContent="Error: "+err.message;
+  document.getElementById("scheduleMessage").textContent=
+   "Error: "+err.message;
  }
 });
 
-/* RESET ALL TOURNAMENT DATES AND TIMES */
+/* RESET SCHEDULE */
 window.resetTournamentSchedule=async function(){
  if(!isAdmin()){
   alert("केवल Admin Reset कर सकता है.");
   return;
  }
 
- const confirmReset=confirm("क्या आप Tournament की सभी Date और Time हटाना चाहते हैं? Players, Registration, Payments और Scores सुरक्षित रहेंगे.");
-
- if(!confirmReset)return;
+ if(!confirm("क्या आप Tournament की सभी Date और Time हटाना चाहते हैं? Players, Registration, Payments और Scores सुरक्षित रहेंगे."))return;
 
  try{
   await deleteDoc(doc(db,"settings","tournament"));
-
   schedule=null;
 
   document.getElementById("scheduleDate").value="";
@@ -444,237 +643,190 @@ window.resetTournamentSchedule=async function(){
   updateScheduleView();
 
   document.getElementById("scheduleMessage").textContent=
-   "Tournament Schedule Reset हो गया है। Countdown बंद है.";
+   "Tournament Schedule Reset हो गया है।";
 
   alert("सभी Tournament Date और Time Reset हो गए!");
  }catch(e){
-  document.getElementById("scheduleMessage").textContent="Reset Error: "+e.message;
-  alert("Reset Error: "+e.message);
+  document.getElementById("scheduleMessage").textContent=
+   "Reset Error: "+e.message;
  }
 };
 
+/* REGISTRATION WITHOUT GOOGLE LOGIN */
 document.getElementById("registrationForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
- if(!auth.currentUser||isAdmin()){
-  alert("पहले Player Google Login करें.");
-  return;
- }
+ const button=document.getElementById("registerButton");
+ if(button.disabled)return;
 
- if(!schedule||!schedule.closeDate||!schedule.closeTime||
-    new Date()>=dateTimeIST(schedule.closeDate,schedule.closeTime)){
-  alert("Registration बंद है या Schedule सेट नहीं है.");
-  return;
- }
-
- const email=auth.currentUser.email;
- if(!email){
-  alert("Google Account का Email उपलब्ध नहीं है.");
-  return;
- }
+ const instaWindow=window.open("about:blank","_blank");
 
  const name=document.getElementById("regName").value.trim();
+ const instagram=document.getElementById("regInstagram").value.trim().replace(/^@/,"");
  const ign=document.getElementById("regIGN").value.trim();
  const uid=document.getElementById("regUid").value.trim();
  const type=document.getElementById("regMatch").value;
  const mode=document.getElementById("regMode").value;
  const members=document.getElementById("regMembers").value.trim();
- const button=document.getElementById("registerButton");
 
- button.disabled=true;
-
- try{
-  const existing=await getDocs(query(collection(db,"players"),where("authUid","==",auth.currentUser.uid)));
-
-  if(!existing.empty){
-   document.getElementById("registrationMessage").textContent="इस Gmail से पहले ही Registration हो चुका है.";
-   return;
-  }
-
-  await addDoc(collection(db,"players"),{
-   authUid:auth.currentUser.uid,email,name,ign,uid,type,mode,members,
-   kills:0,booyah:0,entryFee:feeForMode(mode),paymentStatus:"Pending",
-   prizeEarned:0,prizeStatus:"Pending",createdAt:serverTimestamp()
-  });
-
-  document.getElementById("registrationMessage").textContent="Registration सफल! Payment Admin द्वारा Confirm होगा.";
-  e.target.reset();
-  document.getElementById("regEmail").value=email;
-
- }catch(err){
-  document.getElementById("registrationMessage").textContent="Registration Error: "+err.message;
- }finally{
-  refreshRegistrationStatus();
-  loadMyRegistrations();
- }
-});
-
-document.getElementById("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
-
- try{
-  const result=await signInWithEmailAndPassword(
-   auth,
-   document.getElementById("adminEmail").value.trim(),
-   document.getElementById("adminPassword").value
-  );
-
-  if(result.user.uid!==ADMIN_UID){
-   await signOut(auth);
-   document.getElementById("loginMessage").textContent="Admin Access नहीं है.";
-  }else{
-   document.getElementById("loginMessage").textContent="Login Successful!";
-  }
- }catch(err){
-  document.getElementById("loginMessage").textContent="Login failed: "+err.message;
- }
-});
-
-onAuthStateChanged(auth,user=>{
- const admin=!!user&&user.uid===ADMIN_UID;
-
- document.getElementById("loginBox").classList.toggle("hidden",admin);
- document.getElementById("dashboard").classList.toggle("hidden",!admin);
- document.getElementById("registrationForm").classList.toggle("hidden",!user||admin);
- document.getElementById("regLogout").classList.toggle("hidden",!user||admin);
-
- document.getElementById("registrationGoogleStatus").textContent=
-  user&&!admin?"Logged in: "+user.email:"Google Login आवश्यक है.";
-
- document.getElementById("regEmail").value=user&&!admin?user.email||"":"";
-
- document.getElementById("playerLoginStatus").textContent=
-  user&&!admin?"Logged in: "+user.email:admin?"Admin Account से Login है.":"Login नहीं किया गया है.";
-
- document.getElementById("playerLogoutButton").classList.toggle("hidden",!user||admin);
-
- if(admin){
-  loadSchedule();
-  loadPlayers();
- }else{
-  document.getElementById("playersTable").innerHTML="<tr><td colspan='15'>Admin Login करें.</td></tr>";
-  loadMyRegistrations();
- }
-});
-
-window.loadMyRegistrations=async function(){
- const box=document.getElementById("myRegistrations");
-
- if(!auth.currentUser||isAdmin()){
-  box.innerHTML="";
+ if(!instagram){
+  if(instaWindow)instaWindow.close();
+  alert("Instagram Username भरें.");
   return;
  }
 
- box.innerHTML="<p>आपकी Registration लोड हो रही है...</p>";
+ if(!schedule||!schedule.closeDate||!schedule.closeTime||
+    new Date()>=dateTimeIST(schedule.closeDate,schedule.closeTime)){
+  if(instaWindow)instaWindow.close();
+  alert("Registration बंद है या Schedule सेट नहीं है.");
+  refreshRegistrationStatus();
+  return;
+ }
+
+ button.disabled=true;
+ document.getElementById("registrationMessage").textContent=
+  "Registration Submit हो रहा है...";
 
  try{
-  const snap=await getDocs(query(collection(db,"players"),where("authUid","==",auth.currentUser.uid)));
+  const playerData={
+   name,
+   instagram,
+   ign,
+   uid,
+   type,
+   mode,
+   members,
+   kills:0,
+   booyah:0,
+   entryFee:feeForMode(mode),
+   paymentStatus:"Pending",
+   prizeEarned:0,
+   prizeStatus:"Pending",
+   createdAt:serverTimestamp()
+  };
 
-  if(snap.empty){
-   box.innerHTML="<p>इस Gmail से कोई Registration नहीं मिला।</p>";
-   return;
+  await addDoc(collection(db,"players"),playerData);
+
+  const message=
+`🎮 REVOLUTION ESPORTS - REGISTRATION
+
+Player / Team: ${name}
+Instagram: @${instagram}
+Game Name: ${ign}
+Free Fire UID: ${uid}
+Match Type: ${type}
+Match Mode: ${mode}
+Entry Fee: ₹${feeForMode(mode)}
+Team Members: ${members||"Not Applicable"}
+Payment Status: Pending
+
+Registration received successfully.
+Please confirm my registration.
+
+REVOLUTION ESPORTS`;
+
+  const copied=await copyText(message);
+
+  document.getElementById("registrationMessage").innerHTML=
+   "<div class='status'><h3>✅ Registration Successful!</h3>"+
+   (copied
+    ?"<p>आपकी पूरी जानकारी Copy हो गई है।</p>"
+    :"<p>Copy नहीं हो पाया। नीचे दिए गए बटन से दोबारा Copy करें।</p>")+
+   "<button class='btn green' onclick='copyRegistrationMessage()'>COPY REGISTRATION</button>"+
+   "<a class='btn purple' href='https://www.instagram.com/direct/new/' target='_blank' rel='noopener'>OPEN INSTAGRAM DM</a>"+
+   "<p class='small'>Instagram में सही Account चुनकर Message Paste और Send करें।</p></div>";
+
+  window.lastRegistrationMessage=message;
+
+  if(instaWindow){
+   instaWindow.location.href="https://www.instagram.com/direct/new/";
   }
 
-  box.innerHTML="<h3>आपकी Registrations</h3>"+(await Promise.all(snap.docs.map(async d=>{
-   const p=d.data();
-   let roomText="<p class='notice'>Payment Pending है। Payment Confirm होने के बाद Room Details दिखाई देंगी।</p>";
-
-   if(p.paymentStatus==="Paid"){
-    const room=await getDoc(doc(db,"players",d.id,"private","room"));
-
-    roomText=room.exists()
-     ?"<div class='status'><h3>🎮 Tournament Room Details</h3><p>Room ID: <b>"+safe(room.data().roomId)+"</b></p><p>Room Password: <b>"+safe(room.data().roomPassword)+"</b></p></div>"
-     :"<p class='notice'>Payment Paid है। Admin ने अभी Room Details नहीं डाली हैं।</p>";
-   }
-
-   return "<div class='card'><h3>"+safe(p.name)+"</h3><p>Gmail: "+safe(p.email)+"</p><p>UID: "+safe(p.uid)+"</p><p>Mode: "+safe(p.mode)+" | Type: "+safe(p.type)+"</p><p>Payment: <b>"+safe(p.paymentStatus)+"</b></p>"+roomText+"</div>";
-  }))).join("");
+  e.target.reset();
 
  }catch(err){
-  box.innerHTML="Error: "+safe(err.message);
+  if(instaWindow)instaWindow.close();
+  document.getElementById("registrationMessage").textContent=
+   "Registration Error: "+err.message;
+ }finally{
+  refreshRegistrationStatus();
+  button.disabled=false;
  }
+});
+
+window.copyRegistrationMessage=async function(){
+ if(!window.lastRegistrationMessage)return;
+ const ok=await copyText(window.lastRegistrationMessage);
+ alert(ok?"Registration Message Copied!":"Copy नहीं हो पाया।");
 };
 
-window.loadPublicLeaderboard=async function(){
- const message=document.getElementById("publicBoardMessage");
-
- try{
-  const snap=await getDocs(collection(db,"leaderboard"));
-  const rows=snap.docs.map(d=>d.data());
-
-  function render(type,key,target){
-   const list=rows.filter(p=>p.type===type).sort((a,b)=>(Number(b[key])||0)-(Number(a[key])||0));
-
-   document.getElementById(target).innerHTML=list.length
-    ?list.map((p,i)=>"<tr><td>"+(i+1)+"</td><td>"+safe(p.name)+"</td><td>"+(Number(p[key])||0)+"</td></tr>").join("")
-    :"<tr><td colspan='3'>अभी कोई Score उपलब्ध नहीं है।</td></tr>";
-  }
-
-  render("BR","kills","publicBrBoard");
-  render("CS","booyah","publicCsBoard");
-  message.textContent="Leaderboard Updated!";
-
- }catch(e){
-  message.textContent="Leaderboard Error: "+e.message;
- }
-};
-
-window.updatePlayer=async function(id){
+/* PLAYER DM COPY FROM ADMIN */
+window.copyPlayerDM=async function(id){
  if(!isAdmin())return;
 
- const kills=Math.max(0,Number(document.getElementById("kills-"+id).value)||0);
- const booyah=Math.max(0,Number(document.getElementById("booyah-"+id).value)||0);
- const paymentStatus=document.getElementById("payment-"+id).value;
- const prizeEarned=Math.max(0,Number(document.getElementById("prize-"+id).value)||0);
- const prizeStatus=document.getElementById("prizestatus-"+id).value;
+ const p=players.find(x=>x.id===id);
+ if(!p)return;
+
+ const message=
+`🎮 REVOLUTION ESPORTS
+
+Hello ${p.name}!
+
+Your tournament registration details:
+
+Game Name: ${p.ign}
+Free Fire UID: ${p.uid}
+Match Type: ${p.type}
+Match Mode: ${p.mode}
+Payment Status: ${p.paymentStatus}
+
+Thank you for joining REVOLUTION ESPORTS!`;
+
+ const ok=await copyText(message);
+ alert(ok?"Player DM Message Copied!":"Copy नहीं हो पाया।");
+};
+
+/* ROOM DETAILS DM COPY */
+window.copyRoomDM=async function(id){
+ if(!isAdmin())return;
+
  const roomId=document.getElementById("roomid-"+id).value.trim();
  const roomPassword=document.getElementById("roompass-"+id).value.trim();
+ const p=players.find(x=>x.id===id);
 
- try{
-  await updateDoc(doc(db,"players",id),{kills,booyah,paymentStatus,prizeEarned,prizeStatus});
+ if(!p)return;
 
-  const roomRef=doc(db,"players",id,"private","room");
-
-  if(roomId&&roomPassword){
-   await setDoc(roomRef,{roomId,roomPassword,updatedAt:serverTimestamp()});
-  }else{
-   await deleteDoc(roomRef).catch(()=>{});
-  }
-
-  const player=players.find(p=>p.id===id);
-
-  await setDoc(doc(db,"leaderboard",id),{
-   name:player?.name||"",
-   type:player?.type||"",
-   kills,booyah
-  });
-
-  alert("Player Record Updated!");
-  loadPlayers();
-
- }catch(e){
-  alert("Update Error: "+e.message);
+ if(p.paymentStatus!=="Paid"){
+  alert("पहले Payment Status Paid करें और Save करें.");
+  return;
  }
+
+ if(!roomId||!roomPassword){
+  alert("पहले Room ID और Password भरें.");
+  return;
+ }
+
+ const message=
+`🎮 REVOLUTION ESPORTS - ROOM DETAILS
+
+Hello ${p.name}!
+
+Your payment has been confirmed.
+
+Match Mode: ${p.mode}
+Room ID: ${roomId}
+Room Password: ${roomPassword}
+
+Please join on time.
+Best of luck!
+
+REVOLUTION ESPORTS`;
+
+ const ok=await copyText(message);
+ alert(ok?"Room Details DM Copied! Instagram खोलकर सही खिलाड़ी को भेजें.":"Copy नहीं हो पाया।");
 };
 
-window.deletePlayer=async function(id){
- if(!isAdmin())return;
-
- if(!confirm("क्या आप इस Registration को हमेशा के लिए Delete करना चाहते हैं?"))return;
-
- try{
-  await deleteDoc(doc(db,"players",id,"private","room")).catch(()=>{});
-  await deleteDoc(doc(db,"players",id));
-  await deleteDoc(doc(db,"leaderboard",id));
-
-  alert("Registration और Leaderboard Record Delete हो गया.");
-  loadPlayers();
-
- }catch(e){
-  alert("Delete Error: "+e.message);
- }
-};
-
+/* LOAD PLAYER RECORDS */
 async function loadPlayers(){
  if(!isAdmin())return;
 
@@ -703,7 +855,13 @@ async function loadPlayers(){
   tbody.innerHTML=players.map(p=>`
    <tr>
     <td>${safe(p.name)}<br><small>${safe(p.members||"")}</small></td>
-    <td>${safe(p.email||"Admin Added")}</td>
+    <td>
+     @${safe(p.instagram||"")}
+     <br>
+     <a href="https://www.instagram.com/${encodeURIComponent(p.instagram||"")}/" target="_blank" rel="noopener">Open Profile</a>
+     <br>
+     <button class="btn purple" onclick="copyPlayerDM('${p.id}')">Copy DM</button>
+    </td>
     <td>${safe(p.ign)}</td>
     <td>${safe(p.uid)}</td>
     <td>${safe(p.mode)}</td>
@@ -728,6 +886,7 @@ async function loadPlayers(){
     <td><input id="roompass-${p.id}" placeholder="Room Password"></td>
     <td>
      <button class="btn" onclick="updatePlayer('${p.id}')">Save</button>
+     <button class="btn green" onclick="copyRoomDM('${p.id}')">Copy Room DM</button>
      <button class="btn red" onclick="deletePlayer('${p.id}')">Delete</button>
     </td>
    </tr>
@@ -738,8 +897,108 @@ async function loadPlayers(){
  }
 }
 
+/* UPDATE PLAYER */
+window.updatePlayer=async function(id){
+ if(!isAdmin())return;
+
+ const kills=Math.max(0,Number(document.getElementById("kills-"+id).value)||0);
+ const booyah=Math.max(0,Number(document.getElementById("booyah-"+id).value)||0);
+ const paymentStatus=document.getElementById("payment-"+id).value;
+ const prizeEarned=Math.max(0,Number(document.getElementById("prize-"+id).value)||0);
+ const prizeStatus=document.getElementById("prizestatus-"+id).value;
+ const roomId=document.getElementById("roomid-"+id).value.trim();
+ const roomPassword=document.getElementById("roompass-"+id).value.trim();
+
+ try{
+  await updateDoc(doc(db,"players",id),{
+   kills,booyah,paymentStatus,prizeEarned,prizeStatus
+  });
+
+  const roomRef=doc(db,"players",id,"private","room");
+
+  if(roomId&&roomPassword){
+   await setDoc(roomRef,{
+    roomId,
+    roomPassword,
+    updatedAt:serverTimestamp()
+   });
+  }else{
+   await deleteDoc(roomRef).catch(()=>{});
+  }
+
+  const player=players.find(p=>p.id===id);
+
+  await setDoc(doc(db,"leaderboard",id),{
+   name:player?.name||"",
+   type:player?.type||"",
+   kills,
+   booyah
+  });
+
+  alert("Player Record Updated!");
+  loadPlayers();
+
+ }catch(e){
+  alert("Update Error: "+e.message);
+ }
+};
+
+/* DELETE PLAYER */
+window.deletePlayer=async function(id){
+ if(!isAdmin())return;
+
+ if(!confirm("क्या आप इस Registration को हमेशा के लिए Delete करना चाहते हैं?"))return;
+
+ try{
+  await deleteDoc(doc(db,"players",id,"private","room")).catch(()=>{});
+  await deleteDoc(doc(db,"players",id));
+  await deleteDoc(doc(db,"leaderboard",id));
+
+  alert("Registration और Leaderboard Record Delete हो गया.");
+  loadPlayers();
+
+ }catch(e){
+  alert("Delete Error: "+e.message);
+ }
+};
+
+/* PUBLIC LEADERBOARD */
+window.loadPublicLeaderboard=async function(){
+ const message=document.getElementById("publicBoardMessage");
+
+ try{
+  const snap=await getDocs(collection(db,"leaderboard"));
+  const rows=snap.docs.map(d=>d.data());
+
+  function render(type,key,target){
+   const list=rows
+    .filter(p=>p.type===type)
+    .sort((a,b)=>(Number(b[key])||0)-(Number(a[key])||0));
+
+   document.getElementById(target).innerHTML=list.length
+    ?list.map((p,i)=>"<tr><td>"+(i+1)+"</td><td>"+
+      safe(p.name)+"</td><td>"+(Number(p[key])||0)+
+      "</td></tr>").join("")
+    :"<tr><td colspan='3'>अभी कोई Score उपलब्ध नहीं है।</td></tr>";
+  }
+
+  render("BR","kills","publicBrBoard");
+  render("CS","booyah","publicCsBoard");
+  message.textContent="Leaderboard Updated!";
+
+ }catch(e){
+  message.textContent="Leaderboard Error: "+e.message;
+ }
+};
+
+/* INITIAL LOAD */
 loadSchedule();
-setInterval(updateScheduleView,1000);
+loadPublicLeaderboard();
+
+setInterval(()=>{
+ refreshRegistrationStatus();
+},10000);
+
 </script>
 </body>
 </html>
