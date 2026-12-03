@@ -1,1 +1,157 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REVOLUTION ESPORTS</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080b16;color:white;font-family:Arial,sans-serif}
+header{background:#11182c;padding:22px;text-align:center;border-bottom:2px solid #00eaff}
+header h1{color:#00eaff;margin:0;font-size:30px}
+nav{display:flex;justify-content:center;gap:20px;padding:15px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(135deg,#101b3b,#301047)}
+.hero h2{font-size:38px;color:#00eaff}
+.hero p{color:#ddd}
+.btn{display:inline-block;background:#00d9ff;color:#06101b;padding:13px 22px;border-radius:7px;text-decoration:none;font-weight:bold;margin:8px;border:0;cursor:pointer}
+.instagram{background:#e1306c;color:white}
+.whatsapp{background:#20c76b;color:#06101b}
+section{padding:35px 18px;max-width:950px;margin:auto}
+h2{text-align:center;color:#00eaff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:#151d32;padding:22px;border-radius:12px;text-align:center;border:1px solid #263958}
+.card h3{color:#00eaff}
+form{max-width:500px;margin:auto;background:#151d32;padding:22px;border-radius:12px}
+input,select{width:100%;padding:13px;margin:8px 0;border:0;border-radius:6px}
+button{width:100%;padding:14px;background:#00d9ff;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
+.notice{background:#202b45;padding:15px;border-radius:10px;text-align:center;color:#ddd}
+footer{text-align:center;background:#11182c;padding:25px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ REVOLUTION ESPORTS ⚡</h1>
+<p>PLAY • COMPETE • WIN</p>
+</header>
+
+<nav>
+<a href="#home">HOME</a>
+<a href="#tournaments">TOURNAMENTS</a>
+<a href="#live">LIVE MATCHES</a>
+<a href="#register">REGISTER</a>
+<a href="#contact">CONTACT</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>WELCOME GAMERS!</h2>
+<p>India's Gaming Tournament Platform</p>
+<p>ALL TYPES OF FREE FIRE PAID TOURNAMENTS</p>
+<a class="btn" href="#register">REGISTER NOW</a>
+<a class="btn whatsapp" target="_blank" href="https://whatsapp.com/channel/0029VbEkZmKJUM2byUfYCK2z">JOIN WHATSAPP CHANNEL</a>
+</div>
+
+<section id="tournaments">
+<h2>🏆 OUR MATCH MODES</h2>
+<div class="cards">
+<div class="card"><h3>LONE WOLF</h3><p>Paid Tournament</p></div>
+<div class="card"><h3>1V1</h3><p>Paid Tournament</p></div>
+<div class="card"><h3>2V2</h3><p>Paid Tournament</p></div>
+<div class="card"><h3>BR</h3><p>Paid Tournament</p></div>
+<div class="card"><h3>CS</h3><p>Paid Tournament</p></div>
+<div class="card"><h3>SOLO</h3><p>Paid Tournament</p></div>
+<div class="card"><h3>SQUAD</h3><p>Paid Tournament</p></div>
+</div>
+</section>
+
+<section id="live">
+<h2>🔴 LIVE TOURNAMENTS</h2>
+<div class="card">
+<h3>UPCOMING PAID TOURNAMENTS</h3>
+<p>New match details will be announced here.</p>
+<p>Follow our Instagram and WhatsApp Channel for updates.</p>
+<a class="btn instagram" target="_blank" href="https://www.instagram.com/revolution.esports.6/">FOLLOW INSTAGRAM</a>
+<a class="btn whatsapp" target="_blank" href="https://whatsapp.com/channel/0029VbEkZmKJUM2byUfYCK2z">TOURNAMENT UPDATES</a>
+</div>
+</section>
+
+<section id="register">
+<h2>🎮 PAID TOURNAMENT REGISTRATION</h2>
+<form id="registrationForm">
+<input id="name" placeholder="Your Name" required>
+<input id="gameid" placeholder="Free Fire UID" required>
+<input id="phone" type="tel" placeholder="Your WhatsApp Number" required>
+
+<select id="mode" required>
+<option value="">Select Match Mode</option>
+<option>LONE WOLF</option>
+<option>1V1</option>
+<option>2V2</option>
+<option>BR</option>
+<option>CS</option>
+<option>SOLO</option>
+<option>SQUAD</option>
+</select>
+
+<select id="entry" required>
+<option value="">Select Tournament Type</option>
+<option>Paid Tournament</option>
+</select>
+
+<button type="submit">SEND REGISTRATION ON INSTAGRAM</button>
+</form>
+
+<p class="notice">
+All tournaments are Paid Entry. Payment options (UPI ID and QR Code) will be added soon.
+Registration details will be copied. Paste them into Instagram DM and send.
+</p>
+</section>
+
+<section id="contact">
+<h2>📞 CONTACT US</h2>
+<div class="card">
+<p>Admin: Keshav Pandey</p>
+<p>Instagram: @revolution.esports.6</p>
+<a class="btn instagram" target="_blank" href="https://www.instagram.com/revolution.esports.6/">MESSAGE ON INSTAGRAM</a>
+<a class="btn whatsapp" target="_blank" href="https://whatsapp.com/channel/0029VbEkZmKJUM2byUfYCK2z">JOIN WHATSAPP CHANNEL</a>
+</div>
+</section>
+
+<footer>
+<p>© 2026 REVOLUTION ESPORTS</p>
+<p>PLAY FAIR • WIN BIG</p>
+</footer>
+
+<script>
+document.getElementById("registrationForm").addEventListener("submit",async function(e){
+e.preventDefault();
+const name=document.getElementById("name").value.trim();
+const uid=document.getElementById("gameid").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const mode=document.getElementById("mode").value;
+
+const message=`REVOLUTION ESPORTS PAID TOURNAMENT REGISTRATION
+
+Name: ${name}
+Free Fire UID: ${uid}
+WhatsApp Number: ${phone}
+Match Mode: ${mode}
+Entry Type: PAID TOURNAMENT
+Payment: Will be completed separately`;
+
+try{
+await navigator.clipboard.writeText(message);
+alert("Registration details copied! Instagram will open. Paste your details and send.");
+}catch(err){
+prompt("Copy your registration details:",message);
+}
+window.open("https://www.instagram.com/revolution.esports.6/","_blank");
+});
+</script>
+
+</body>
+</html>
